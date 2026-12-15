@@ -15,14 +15,14 @@ já está na `main`.
 2. Conecte o GitHub (se pedir) e escolha `allansomensi/website-rosadosventos`.
 3. Preencha:
 
-| Campo                         | Valor                                |
-| ----------------------------- | ------------------------------------ |
-| Project name                  | `website-rosadosventos`              |
-| Build command                 | `pnpm run build`                     |
-| Deploy command                | `pnpm exec wrangler deploy`          |
-| Non-production branch deploys | ligado                               |
-| Non-production deploy command | `pnpm exec wrangler versions upload` |
-| Root directory (path)         | `/`                                  |
+| Campo                         | Valor                             |
+| ----------------------------- | --------------------------------- |
+| Project name                  | `website-rosadosventos`           |
+| Build command                 | `pnpm run build`                  |
+| Deploy command                | `pnpm exec wrangler deploy`       |
+| Non-production branch deploys | ligado                            |
+| Preview command               | `npx wrangler preview` (o padrão) |
+| Root directory (path)         | `/`                               |
 
 4. **Create and deploy.** O primeiro build leva uns 2 minutos.
 

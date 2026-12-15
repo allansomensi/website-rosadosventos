@@ -231,12 +231,12 @@ roda lint + build, não publica nada.
 Configuração no painel da Cloudflare (**Workers & Pages →
 website-rosadosventos → Settings → Build**):
 
-| Campo                 | Valor                                |
-| --------------------- | ------------------------------------ |
-| Build command         | `pnpm run build`                     |
-| Deploy command        | `pnpm exec wrangler deploy`          |
-| Non-production deploy | `pnpm exec wrangler versions upload` |
-| Root directory        | `/`                                  |
+| Campo                 | Valor                       |
+| --------------------- | --------------------------- |
+| Build command         | `pnpm run build`            |
+| Deploy command        | `pnpm exec wrangler deploy` |
+| Non-production deploy | `npx wrangler preview`      |
+| Root directory        | `/`                         |
 
 O nome do Worker no painel precisa ser igual ao `name` do
 [`wrangler.jsonc`](wrangler.jsonc) (`website-rosadosventos`). O passo a passo
