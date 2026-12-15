@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Precisa ser igual ao nome do Worker no painel da Cloudflare
+  "name": "website-rosadosventos",
+  "compatibility_date": "2026-12-10",
+
+  // Site 100% estático: só arquivos, sem código de Worker
+  "assets": {
+    "directory": "./dist",
+    // /loja/ → /loja (as páginas são geradas como loja.html)
+    "html_handling": "drop-trailing-slash",
+    // Rotas inexistentes respondem 404 com dist/404.html
+    "not_found_handling": "404-page",
+  },
+
+  "routes": [{ "pattern": "bandarosadosventos.com.br", "custom_domain": true }],
+
+  // Mantém a URL *.workers.dev (ligada por padrão só quando não há "routes")
+  // e as URLs de preview das versões enviadas pelo Workers Builds
+  "workers_dev": true,
+  "preview_urls": true,
+}

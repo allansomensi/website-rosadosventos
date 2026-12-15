@@ -1,0 +1,169 @@
+---
+import { Picture } from "astro:assets";
+import logo from "@/assets/logo.png";
+import CompassRose from "@/components/ui/CompassRose.astro";
+import Icon from "@/components/ui/Icon.astro";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { buttonStyles } from "@/lib/button";
+import { CONTRATANTE_LINK, NAV_LINKS, SITE_NAME } from "@/lib/site";
+
+// Com build.format "file", a home chega como "/index"
+const pathname = Astro.url.pathname.replace(/(\.html)?$/, "").replace(/\/(index)?$/, "") || "/";
+const isHome = pathname === "/";
+const isPageActive = (href: string, section?: string) => !section && pathname.startsWith(href);
+
+const MENU_LINKS = [...NAV_LINKS, CONTRATANTE_LINK];
+/** Atraso escalonado de entrada dos itens do menu mobile */
+const MENU_DELAYS = [
+  "group-data-[open]/hdr:delay-[100ms]",
+  "group-data-[open]/hdr:delay-[160ms]",
+  "group-data-[open]/hdr:delay-[220ms]",
+  "group-data-[open]/hdr:delay-[280ms]",
+  "group-data-[open]/hdr:delay-[340ms]",
+];
+---
+
+<div
+  class="group/hdr"
+  data-site-header
+  data-home={isHome ? "" : undefined}
+  data-solid={isHome ? undefined : ""}
+>
+  <header class="fixed inset-x-0 top-0 z-50 translate-y-0 transition-transform duration-500 ease-(--ease-out-expo) group-data-[hidden]/hdr:-translate-y-full">
+    <a
+      href="#conteudo"
+      class="bg-brass text-ink-950 sr-only z-60 px-4 py-2 font-semibold focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+
+    <!-- Barra -->
+    <div class="relative z-50 border-b border-transparent bg-transparent transition-[background-color,border-color,backdrop-filter] duration-500 group-data-[solid]/hdr:border-bone/8 group-data-[solid]/hdr:bg-ink-950/80 group-data-[solid]/hdr:backdrop-blur-xl group-data-[solid]/hdr:backdrop-saturate-150">
+      <nav
+        aria-label="Principal"
+        class="container-site flex h-16 items-center justify-between gap-6 lg:h-20"
+      >
+        <a
+          href="/"
+          data-menu-close
+          class="flex items-center gap-3 transition-opacity hover:opacity-80"
+          aria-label={`${SITE_NAME}, página inicial`}
+        >
+          <Picture
+            src={logo}
+            alt=""
+            width={48}
+            densities={[1, 2]}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            loading="eager"
+            class="h-10 w-10 object-contain lg:h-12 lg:w-12"
+          />
+          <span class="font-display text-bone text-xl leading-none font-extrabold tracking-[0.06em] uppercase lg:text-2xl">
+            Rosa dos Ventos
+          </span>
+        </a>
+
+        <ul class="hidden items-center gap-1 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-section={link.section}
+                aria-current={isPageActive(link.href, link.section) ? "page" : undefined}
+                class="group/link font-display text-bone/75 hover:text-bone aria-[current=page]:text-brass relative flex h-10 items-center px-4 text-lg font-bold tracking-[0.08em] uppercase transition-colors duration-300"
+              >
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  class="bg-brass absolute inset-x-4 bottom-1 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-(--ease-out-expo) group-aria-[current=page]/link:scale-x-100"
+                />
+              </a>
+            </li>
+          ))}
+          <li class="ml-4">
+            <a href={CONTRATANTE_LINK.href} class={buttonStyles({ size: "sm" })}>
+              Contrate a banda
+              <Icon
+                name="arrow-up-right"
+                size={18}
+                stroke={2.25}
+                class="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              />
+            </a>
+          </li>
+        </ul>
+
+        <button
+          type="button"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-controls="menu-mobile"
+          aria-label="Abrir menu"
+          class="text-bone -mr-2 flex h-11 items-center gap-3 px-2 lg:hidden"
+        >
+          <span class="font-mono text-[11px] tracking-[0.25em] uppercase">
+            <span class="group-data-[open]/hdr:hidden">Menu</span>
+            <span class="hidden group-data-[open]/hdr:inline">Fechar</span>
+          </span>
+          <span class="relative block h-3 w-6" aria-hidden="true">
+            <span class="bg-bone absolute top-0 left-0 h-0.5 w-6 transition-all duration-300 group-data-[open]/hdr:top-1.25 group-data-[open]/hdr:rotate-45"></span>
+            <span class="bg-bone absolute top-2.5 left-0 h-0.5 w-4 transition-all duration-300 group-data-[open]/hdr:top-1.25 group-data-[open]/hdr:w-6 group-data-[open]/hdr:-rotate-45"></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Menu mobile: fora do <header> para que o transform dele não vire o
+       bloco de contenção deste overlay fixo -->
+  <div
+    id="menu-mobile"
+    inert
+    class="bg-ink-950 invisible fixed inset-0 z-40 flex flex-col overflow-y-auto pt-16 opacity-0 transition-[opacity,visibility] duration-500 group-data-[open]/hdr:visible group-data-[open]/hdr:opacity-100 lg:hidden"
+  >
+    <CompassRose class="text-brass/10 pointer-events-none absolute -right-32 -bottom-32 w-[130vw] max-w-180 -rotate-45 transition-transform duration-[1.5s] ease-(--ease-out-expo) group-data-[open]/hdr:rotate-0" />
+
+    <nav
+      aria-label="Menu"
+      class="container-site relative flex flex-1 flex-col justify-between gap-10 py-10"
+    >
+      <ul class="flex flex-col">
+        {MENU_LINKS.map((link, i) => (
+          <li
+            class={`border-bone/8 translate-y-6 border-b opacity-0 transition-[opacity,transform] delay-0 duration-700 ease-(--ease-out-expo) group-data-[open]/hdr:translate-y-0 group-data-[open]/hdr:opacity-100 ${MENU_DELAYS[i]}`}
+          >
+            <a
+              href={link.href}
+              data-menu-close
+              data-section={link.section}
+              aria-current={isPageActive(link.href, link.section) ? "page" : undefined}
+              class="group flex items-baseline gap-4 py-4"
+            >
+              <span class="text-bone-dim font-mono text-xs">{String(i + 1).padStart(2, "0")}</span>
+              <span
+                class:list={[
+                  "font-display text-[clamp(2.25rem,11vw,3.5rem)] leading-none font-extrabold tracking-tight uppercase transition-colors",
+                  link === CONTRATANTE_LINK
+                    ? "text-brass"
+                    : "text-bone group-active:text-brass group-aria-[current=page]:text-brass",
+                ]}
+              >
+                {link.label}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col gap-5 opacity-0 transition-opacity delay-300 duration-700 group-data-[open]/hdr:opacity-100">
+        <p class="text-bone-dim font-mono text-[11px] tracking-[0.25em] uppercase">Siga a banda</p>
+        <SocialLinks />
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  import "@/scripts/header";
+</script>

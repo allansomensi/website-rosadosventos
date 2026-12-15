@@ -1,0 +1,23 @@
+---
+const ITEMS = ["Rosa dos Ventos", "Pop rock", "Música ao vivo", "Shows e eventos"];
+---
+
+<!-- Faixa de pôster rolando: só CSS, pausa ao passar o mouse -->
+<div class="bg-ink-950 relative z-10 overflow-hidden py-6 sm:py-8">
+  <div class="bg-brass text-ink-950 font-display group -mx-8 flex -rotate-[1.5deg] overflow-hidden py-3 text-2xl font-black tracking-wide uppercase shadow-[0_20px_60px_-20px_rgb(0_0_0/0.8)] sm:py-4 sm:text-4xl">
+    <div class="animate-marquee flex w-max group-hover:[animation-play-state:paused]">
+      {[false, true].map((hidden) => (
+        <ul class="flex shrink-0 items-center" aria-hidden={hidden ? "true" : undefined}>
+          {ITEMS.map((item) => (
+            <li class="flex items-center">
+              <span class="px-6 sm:px-8">{item}</span>
+              <span class="text-ink-950/40 text-[0.6em]" aria-hidden="true">
+                ✦
+              </span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</div>

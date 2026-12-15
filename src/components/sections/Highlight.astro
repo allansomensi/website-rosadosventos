@@ -1,0 +1,81 @@
+---
+import { getEntry } from "astro:content";
+import Icon from "@/components/ui/Icon.astro";
+import Img from "@/components/ui/Img.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import { externalLinkProps } from "@/lib/site";
+
+const destaques = (await getEntry("destaques", "principal"))!.data;
+const count = destaques.cards.length;
+const GRID_COLS: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+};
+---
+
+<section id="destaques" aria-labelledby="highlight-title" class="bg-ink-950 py-20 sm:py-28">
+  <div class="container-site">
+    <SectionHeading
+      id="highlight-title"
+      eyebrow="Em destaque"
+      title={destaques.titulo}
+      class="reveal mb-10 sm:mb-14"
+    />
+
+    <div
+      class={`reveal rail md:mx-0 md:grid md:overflow-visible md:px-0 ${GRID_COLS[count] ?? "md:grid-cols-3"} md:gap-6`}
+    >
+      {destaques.cards.map((card, i) => (
+        <a
+          href={card.link}
+          {...externalLinkProps(card.link)}
+          class={`group bg-ink-850 relative isolate flex aspect-4/5 flex-col justify-end overflow-hidden rounded-sm w-[82%] sm:w-[46%] md:w-auto ${
+            count === 1 ? "md:aspect-21/9" : ""
+          }`}
+        >
+          <Img
+            src={card.imagem}
+            alt={card.alt}
+            sizes="(max-width: 640px) 85vw, (max-width: 768px) 50vw, 33vw"
+            class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-1000 ease-(--ease-out-expo) group-hover:scale-105"
+          />
+          <div
+            aria-hidden="true"
+            class="from-ink-950 via-ink-950/50 absolute inset-0 -z-10 bg-linear-to-t via-45% to-transparent transition-opacity duration-500"
+          />
+
+          <span
+            aria-hidden="true"
+            class="text-bone/80 bg-ink-950/50 absolute top-4 left-4 rounded-full px-2.5 py-1 font-mono text-[11px] tracking-widest backdrop-blur-sm"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+
+          <div class="p-6 sm:p-7">
+            <h3 class="font-display text-bone text-3xl leading-[0.95] font-extrabold tracking-tight uppercase sm:text-4xl">
+              {card.titulo}
+            </h3>
+            <p class="text-bone-muted mt-3 line-clamp-3 text-sm leading-relaxed sm:text-[15px]">
+              {card.descricao}
+            </p>
+            <span class="font-display text-brass mt-5 inline-flex items-center gap-2 text-lg font-bold tracking-wider uppercase">
+              {card.textoLink}
+              <Icon
+                name="arrow-right"
+                size={18}
+                stroke={2.25}
+                class="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </span>
+          </div>
+
+          <span
+            aria-hidden="true"
+            class="border-bone/10 group-hover:border-brass/60 pointer-events-none absolute inset-0 rounded-sm border transition-colors duration-500"
+          />
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

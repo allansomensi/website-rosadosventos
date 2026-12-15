@@ -1,0 +1,14 @@
+# Página /contratante
+titulo: Área do Contratante
+subtitulo: Material Oficial
+descricao: Aqui você encontra todo o material necessário para a contratação e divulgação da Rosa dos Ventos.
+portfolio: https://drive.google.com/file/d/1V5oU3gcp5Vof8gPF17W5L54jA6DMRCWZ/view?usp=drive_link
+drive: https://drive.google.com/drive/folders/1YpDHOhKjO9fRJmElg8qwykZRHseOnpIy?usp=drive_link
+# Vídeos do YouTube (no máximo 2)
+videos:
+  - titulo: Jump - Odeon 2026
+    youtube: https://youtu.be/r3NW3Cx0Vds
+    miniatura: ../assets/contratante/video-1.png
+  - titulo: Chama - Bar do Alce 2026
+    youtube: https://youtu.be/DGNRAPGZPys
+    miniatura: ../assets/contratante/video-2.png

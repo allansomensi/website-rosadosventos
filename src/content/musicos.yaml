@@ -1,0 +1,45 @@
+# Músicos. "ordem" define a posição no site (1 = primeiro)
+- id: leandro-perin
+  ordem: 1
+  nome: Leandro Perin
+  funcao: Baixo
+  descricao: Professor, multi-instrumentista e membro fundador da banda.
+  foto: ../assets/musicos/leandro-perin.jpg
+  alt: Foto Leandro Perin
+
+- id: jordano-bombana
+  ordem: 2
+  nome: Jordano Bombana
+  funcao: Vocal
+  descricao: Cantor, compositor e membro fundador da banda.
+  foto: ../assets/musicos/jordano-bombana.jpg
+  alt: Foto Jordano
+
+- id: allan-somensi
+  ordem: 3
+  nome: Allan Somensi
+  funcao: Guitarra
+  descricao: >-
+    Guitarrista, violonista e professor.
+    Estuda música desde os 14 anos, carregando a influência de mestres como Edu Ardanuy, Kiko Loureiro e Andy Timmons. No violão, inspira-se na brasilidade de Raphael Rabello, João Bosco e Yamandu Costa. Aprendeu com grandes mestres: foi aluno de Mozart Mello e estudou violão 7 cordas com Giovani Pinceta, referência violonística no Rio Grande do Sul. Após uma pausa de dois anos afastado da guitarra, marcou seu retorno à música em 2025, quando assumiu o posto na banda Rosa dos Ventos.
+  foto: ../assets/musicos/allan-somensi.jpg
+  alt: Foto Allan
+
+- id: jean-deitos
+  ordem: 4
+  nome: Jean Deitos
+  funcao: Teclado
+  descricao: >-
+    Professor, produtor musical, músico acompanhador e instrumentista atuando profissionalmente na área desde 2006.
+    Começou seus estudos de música aos 8 anos na igreja em que frequentava e teve o apoio de mestres como Alexandre Flach, Eder Bergozza, Luiz Henrique "New" entre outros. Licenciado em música pelo Centro Universitário Claretiano, trabalhou em vários projetos autorais locais com artistas como Lais Gioaccobo, Kelvin Alves e Arkariot.
+    Em 2011 tocou pela primeira vez com a banda Rosa dos Ventos, voltando a se reencontrar com a atual formação no verão de 2025.
+  foto: ../assets/musicos/jean-deitos.jpg
+  alt: Foto Jean
+
+- id: bernardo-maciel
+  ordem: 5
+  nome: Bernardo Maciel
+  funcao: Bateria
+  descricao: Movido pelo ritmo, é um baterista entusiasta que encontra na bateria uma forma de expressar sua energia. Sempre buscando evoluir e explorar diferentes estilos, encarando cada batida como uma oportunidade de ser cada vez melhor.
+  foto: ../assets/musicos/bernardo-maciel.jpg
+  alt: Bernardo Maciel

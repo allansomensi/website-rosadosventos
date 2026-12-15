@@ -1,0 +1,107 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import ProductGrid from "@/components/common/ProductGrid.astro";
+import Icon from "@/components/ui/Icon.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { buttonStyles } from "@/lib/button";
+import { whatsappLink } from "@/lib/loja";
+import { sortProdutos } from "@/lib/produtos";
+
+const produtos = sortProdutos(await getCollection("produtos"));
+const contato = (await getEntry("contato", "principal"))!.data;
+const whatsappUrl = contato.whatsapp[0]?.url ?? "";
+
+const STEPS = [
+  {
+    icon: "shirt",
+    title: "Escolha o produto",
+    text: "Selecione também o tamanho, quando houver.",
+  },
+  {
+    icon: "message-circle",
+    title: "Envie pelo WhatsApp",
+    text: "O botão “Tenho interesse” abre a conversa com a mensagem pronta.",
+  },
+  {
+    icon: "package",
+    title: "Pagamento e entrega",
+    text: "Combinados diretamente com a banda.",
+  },
+];
+---
+
+<MainLayout
+  title="Loja"
+  description="Produtos oficiais da banda Rosa dos Ventos. Camisetas, bonés, canecas e muito mais. Compre via WhatsApp."
+  path="/loja"
+  og={{
+    description:
+      "Produtos oficiais da banda. Camisetas, bonés, canecas e mais. Compre direto pelo WhatsApp.",
+  }}
+  preloadSans
+>
+  <PageHero
+    breadcrumb="Loja"
+    eyebrow="Produtos oficiais"
+    description="Produtos oficiais da Rosa dos Ventos. Os pedidos são feitos pelo WhatsApp, diretamente com a banda."
+  >
+    <Fragment slot="title">
+      Loja <span class="text-brass-gradient">oficial</span>
+    </Fragment>
+    <ol class="grid grid-cols-1 gap-px overflow-hidden rounded-sm sm:grid-cols-3">
+      {STEPS.map(({ icon, title, text }, i) => (
+        <li class="bg-ink-900/80 border-bone/8 flex items-center gap-4 border px-4 py-3 backdrop-blur-sm sm:items-start sm:p-5">
+          <span class="bg-brass/10 text-brass flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-11 sm:w-11">
+            <Icon name={icon} size={22} stroke={1.75} />
+          </span>
+          <span>
+            <span class="text-bone-dim font-mono text-[10px] tracking-[0.25em] uppercase">
+              Passo {i + 1}
+            </span>
+            <span class="font-display text-bone block text-xl font-bold uppercase">{title}</span>
+            <span class="text-bone-muted mt-1 hidden text-sm leading-relaxed sm:block">{text}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </PageHero>
+
+  <section aria-label="Produtos" class="container-site py-14 sm:py-20">
+    {produtos.length > 0 ? (
+      <ProductGrid produtos={produtos} whatsappUrl={whatsappUrl} />
+    ) : (
+      <div class="border-bone/12 flex flex-col items-center rounded-sm border border-dashed px-6 py-20 text-center">
+        <span class="bg-brass/10 text-brass flex h-16 w-16 items-center justify-center rounded-full">
+          <Icon name="shopping-bag" size={30} stroke={1.5} />
+        </span>
+        <p class="font-display text-bone mt-6 text-3xl font-extrabold uppercase sm:text-4xl">
+          Nenhum produto disponível
+        </p>
+        <p class="text-bone-muted mt-3 max-w-md">Novos produtos serão publicados aqui.</p>
+      </div>
+    )}
+
+    {whatsappUrl && produtos.length > 0 && (
+      <div class="border-bone/10 bg-ink-900 mt-16 flex flex-col items-start gap-6 rounded-sm border p-6 sm:mt-24 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div>
+          <h2 class="font-display text-bone text-3xl leading-none font-extrabold uppercase sm:text-4xl">
+            Dúvidas sobre os produtos?
+          </h2>
+          <p class="text-bone-muted mt-3 max-w-lg">
+            Fale com a banda pelo WhatsApp para saber sobre tamanhos, pagamento e entrega.
+          </p>
+        </div>
+        <a
+          href={whatsappLink(whatsappUrl, "Olá! Gostaria de saber mais sobre os produtos da loja.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonStyles({ variant: "whatsapp", size: "lg", className: "w-full sm:w-auto" })}
+        >
+          <Icon name="brand-whatsapp" size={22} />
+          Falar no WhatsApp
+        </a>
+      </div>
+    )}
+  </section>
+</MainLayout>

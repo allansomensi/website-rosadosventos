@@ -1,0 +1,187 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { buttonStyles } from "@/lib/button";
+import { googleCalendarUrl, type Show } from "@/lib/shows";
+
+interface Props {
+  show: Show;
+  id: string;
+  isNext: boolean;
+}
+
+const { show, id, isNext } = Astro.props;
+const titleId = `${id}-titulo`;
+const shareText = `Show da Rosa dos Ventos em ${show.local}, ${show.cidadeUf}, ${show.dia} de ${show.mes}.`;
+const canBuy = show.ingressos && show.status === "confirmado";
+const rowIcon =
+  "bg-ink-800 text-brass flex h-10 w-10 shrink-0 items-center justify-center rounded-full";
+const rowLabel = "text-bone-dim font-mono text-[10px] tracking-[0.25em] uppercase";
+---
+
+<dialog
+  id={id}
+  data-dialog
+  aria-labelledby={titleId}
+  class="text-bone backdrop:bg-ink-950/80 m-0 mt-auto max-h-[92svh] w-full max-w-full bg-transparent p-0 backdrop:backdrop-blur-sm sm:m-auto sm:max-w-lg"
+>
+  <div class="animate-sheet-up bg-ink-900 border-bone/10 relative overflow-y-auto rounded-t-2xl border pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:rounded-md">
+    <!-- Alça do bottom-sheet (mobile) -->
+    <div class="bg-bone/20 mx-auto mt-3 h-1 w-10 rounded-full sm:hidden" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      data-dialog-close
+      aria-label="Fechar detalhes do show"
+      class="text-bone-muted hover:bg-ink-800 hover:text-bone absolute top-3 right-3 flex h-10 w-10 items-center justify-center rounded-full transition-colors sm:top-4 sm:right-4"
+    >
+      <Icon name="x" size={20} />
+    </button>
+
+    <!-- Cabeçalho tipo ingresso -->
+    <div class="border-bone/10 flex items-end gap-5 border-b border-dashed px-6 pt-5 pb-6 sm:px-8 sm:pt-8">
+      <div class="bg-brass text-ink-950 flex w-20 shrink-0 flex-col items-center rounded-sm py-2">
+        <span class="font-display text-5xl leading-none font-black">{show.dia}</span>
+        <span class="font-mono text-[11px] font-bold tracking-widest uppercase">
+          {show.mes}
+          {show.ano}
+        </span>
+      </div>
+      <div class="min-w-0 pr-8">
+        <p class="text-brass flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] uppercase">
+          <span data-next-label hidden={!isNext}>
+            Próximo show
+          </span>
+          <span data-details-label hidden={isNext}>
+            Detalhes do show
+          </span>
+        </p>
+        <h2
+          id={titleId}
+          class:list={[
+            "font-display mt-1 text-3xl leading-[0.95] font-extrabold tracking-tight text-balance uppercase sm:text-4xl",
+            show.cancelado && "decoration-rose/70 line-through decoration-2",
+          ]}
+        >
+          {show.local}
+        </h2>
+        {show.status !== "confirmado" && (
+          <p class="text-rose mt-2 font-mono text-[10px] font-bold tracking-[0.25em] uppercase">
+            {show.cancelado ? "Show cancelado" : "Ingressos esgotados"}
+          </p>
+        )}
+      </div>
+    </div>
+
+    <div class="divide-bone/8 divide-y px-6 sm:px-8">
+      <div class="flex items-start gap-4 py-4">
+        <span class={rowIcon}>
+          <Icon name="map-pin" size={18} />
+        </span>
+        <div class="min-w-0">
+          <p class={rowLabel}>Local</p>
+          <div class="text-bone mt-1 text-[15px]">
+            {show.endereco && <span class="block">{show.endereco}</span>}
+            {show.mapa ? (
+              <a
+                href={show.mapa}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="decoration-brass/60 hover:text-brass underline underline-offset-4 transition-colors"
+              >
+                {show.cidadeUf}
+              </a>
+            ) : (
+              show.cidadeUf
+            )}
+          </div>
+        </div>
+      </div>
+      <div class="flex items-start gap-4 py-4">
+        <span class={rowIcon}>
+          <Icon name="clock" size={18} />
+        </span>
+        <div class="min-w-0">
+          <p class={rowLabel}>Data e horário</p>
+          <div class="text-bone mt-1 text-[15px]">
+            {show.diaSemana}, {show.dia} de {show.mes} de {show.ano}
+            <span class="text-bone-muted"> · {show.horario}</span>
+          </div>
+        </div>
+      </div>
+      {show.observacao && (
+        <div class="flex items-start gap-4 py-4">
+          <span class={rowIcon}>
+            <Icon name="info-circle" size={18} />
+          </span>
+          <div class="min-w-0">
+            <p class={rowLabel}>Observação</p>
+            <div class="text-bone mt-1 text-[15px]">{show.observacao}</div>
+          </div>
+        </div>
+      )}
+    </div>
+
+    {!show.cancelado && (
+      <div class="flex flex-col gap-3 px-6 pt-4 sm:px-8">
+        {(canBuy || show.mapa) && (
+          <div class="flex flex-col gap-3 sm:flex-row">
+            {canBuy && (
+              <a
+                href={show.ingressos}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={buttonStyles({ className: "sm:flex-1" })}
+              >
+                <Icon name="ticket" size={20} />
+                Comprar ingresso
+              </a>
+            )}
+            {show.mapa && (
+              <a
+                href={show.mapa}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={buttonStyles({ variant: "outline", className: "sm:flex-1" })}
+              >
+                <Icon name="map-pin" size={20} />
+                Como chegar
+              </a>
+            )}
+          </div>
+        )}
+
+        <div class="grid grid-cols-2 gap-3">
+          <a
+            href={googleCalendarUrl(show)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={buttonStyles({
+              variant: "ghost",
+              size: "sm",
+              className: "border-bone/10 hover:border-bone/25 border px-2 max-sm:text-sm",
+            })}
+          >
+            <Icon name="calendar-plus" size={18} />
+            Salvar na agenda
+          </a>
+          <button
+            type="button"
+            data-share={shareText}
+            class={buttonStyles({
+              variant: "ghost",
+              size: "sm",
+              className:
+                "group/share border-bone/10 hover:border-bone/25 border px-2 max-sm:text-sm",
+            })}
+          >
+            <Icon name="share-2" size={18} class="group-data-[shared]/share:hidden" />
+            <Icon name="check" size={18} class="hidden group-data-[shared]/share:block" />
+            <span aria-live="polite" data-share-label>
+              Compartilhar
+            </span>
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+</dialog>

@@ -1,0 +1,54 @@
+---
+import { CATEGORIA_LABELS } from "@/lib/loja";
+import type { Produto } from "@/lib/produtos";
+import ProductCard from "./ProductCard.astro";
+
+interface Props {
+  produtos: Produto[];
+  whatsappUrl: string;
+}
+
+const { produtos, whatsappUrl } = Astro.props;
+const counts = new Map<string, number>();
+produtos.forEach((p) => counts.set(p.categoria, (counts.get(p.categoria) ?? 0) + 1));
+const chips = [
+  { value: "todos", label: "Todos", count: produtos.length },
+  ...[...counts].map(([value, count]) => ({
+    value,
+    label: CATEGORIA_LABELS[value] ?? value,
+    count,
+  })),
+];
+---
+
+{counts.size > 1 && (
+  <div
+    role="toolbar"
+    aria-label="Filtrar por categoria"
+    class="no-scrollbar -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
+  >
+    {chips.map((chip, i) => (
+      <button
+        type="button"
+        data-filter={chip.value}
+        aria-pressed={i === 0 ? "true" : "false"}
+        class="group/chip font-display border-bone/15 text-bone-muted hover:border-bone/40 hover:text-bone aria-pressed:border-brass aria-pressed:bg-brass aria-pressed:text-ink-950 flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-base font-bold tracking-wider uppercase transition-colors"
+      >
+        {chip.label}
+        <span class="text-bone-dim group-aria-pressed/chip:text-ink-950/60 font-mono text-[10px]">
+          {chip.count}
+        </span>
+      </button>
+    ))}
+  </div>
+)}
+
+<div class="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  {produtos.map((produto) => (
+    <ProductCard produto={produto} whatsappUrl={whatsappUrl} />
+  ))}
+</div>
+
+<script>
+  import "@/scripts/loja";
+</script>

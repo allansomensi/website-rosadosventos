@@ -1,53 +1,59 @@
 {
   "name": "website-rosadosventos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=26"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "npm run lint:eslint && npm run lint:prettier",
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "lint": "pnpm run lint:eslint && pnpm run lint:prettier",
     "lint:eslint": "eslint . --max-warnings 0",
     "lint:prettier": "prettier --check .",
     "lint:fix": "eslint --fix . && prettier --write .",
+    "test:e2e": "playwright test",
     "prepare": "husky"
   },
   "dependencies": {
-    "@sanity/image-url": "^2.1.1",
-    "@tabler/icons-react": "^3.49.0",
-    "@vercel/analytics": "^2.0.1",
-    "next": "16.3.8",
-    "next-sanity": "^13.3.4",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "sanity": "^6.18.0",
-    "styled-components": "^6.5.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.3",
-    "@commitlint/config-conventional": "^21.2.3",
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^25.9.9",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.8",
+    "@astrojs/check": "^0.9.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@tabler/icons": "~3.58.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.9",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "~8.75.0",
+    "wrangler": "^4.173.1"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,cjs}": [
-      "eslint --fix --max-warnings 0",
+    "*.{ts,mjs,astro}": [
+      "eslint --config eslint.config.mjs --no-warn-ignored --fix --max-warnings 0",
       "prettier --write"
     ],
-    "*.{css,json,md}": [
+    "*.{css,json,jsonc,md,yaml,yml}": [
       "prettier --write"
     ]
   }

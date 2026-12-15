@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist/
+.astro/
+.tests/
+.wrangler/
+legacy-next/
+playwright-report/
+test-results/
+public/

@@ -1,0 +1,134 @@
+---
+import { getEntry } from "astro:content";
+import ContactCard from "@/components/common/ContactCard.astro";
+import KitCard from "@/components/common/KitCard.astro";
+import VideoGallery from "@/components/common/VideoGallery.astro";
+import CompassRose from "@/components/ui/CompassRose.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { buttonStyles } from "@/lib/button";
+import { whatsappLink } from "@/lib/loja";
+
+const contratante = (await getEntry("contratante", "principal"))!.data;
+const contato = (await getEntry("contato", "principal"))!.data;
+const whatsapp = contato.whatsapp[0];
+---
+
+<MainLayout
+  title="Área do Contratante"
+  description="Material oficial da banda Rosa dos Ventos exclusivo para contratantes, produtores e donos de casas de show."
+  path="/contratante"
+  og={{
+    description:
+      "Portfólio, fotos, logos e vídeos da Rosa dos Ventos para contratantes e produtores.",
+  }}
+  preloadSans
+>
+  <PageHero
+    breadcrumb="Contratante"
+    eyebrow={contratante.subtitulo}
+    description={contratante.descricao}
+  >
+    <Fragment slot="title">{contratante.titulo}</Fragment>
+    {(contratante.portfolio || contratante.drive) && (
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {contratante.portfolio && (
+          <KitCard
+            primary
+            href={contratante.portfolio}
+            icon="file-type-pdf"
+            label="PDF"
+            title="Portfólio"
+            text="Apresentação completa da banda."
+            cta="Baixar portfólio"
+          />
+        )}
+        {contratante.drive && (
+          <KitCard
+            href={contratante.drive}
+            icon="photo"
+            label="Google Drive"
+            title="Fotos e logos"
+            text="Fotos em alta resolução e logotipos para divulgação."
+            cta="Abrir pasta"
+          />
+        )}
+      </div>
+    )}
+  </PageHero>
+
+  {contratante.videos.length > 0 && (
+    <section aria-labelledby="videos-title" class="container-site py-16 sm:py-24">
+      <SectionHeading
+        id="videos-title"
+        eyebrow="Ao vivo"
+        title="Material em vídeo"
+        description="Registros de apresentações da banda."
+        class="reveal mb-10 sm:mb-14"
+      />
+      <div class="reveal">
+        <VideoGallery videos={contratante.videos} />
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="fechar-title" class="container-site pb-20 sm:pb-28">
+    <div class="reveal border-bone/10 bg-ink-900 relative isolate grid grid-cols-1 gap-10 overflow-hidden rounded-sm border p-6 sm:p-10 lg:grid-cols-2 lg:items-center lg:p-14">
+      <CompassRose class="text-brass/8 absolute -right-32 -bottom-32 -z-10 w-[480px]" />
+      <div>
+        <Eyebrow>Orçamentos</Eyebrow>
+        <h2
+          id="fechar-title"
+          class="font-display text-bone mt-4 text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.9] font-extrabold uppercase"
+        >
+          Pronto para fechar negócio?
+        </h2>
+        <p class="text-bone-muted mt-4 max-w-md">
+          Envie a data, a cidade e o tipo de evento para receber um orçamento.
+        </p>
+        {whatsapp && (
+          <a
+            href={whatsappLink(
+              whatsapp.url,
+              "Olá! Gostaria de solicitar um orçamento para um show da Rosa dos Ventos.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            class={buttonStyles({
+              variant: "whatsapp",
+              size: "lg",
+              className: "mt-8 w-full sm:w-auto",
+            })}
+          >
+            <Icon name="brand-whatsapp" size={22} />
+            Pedir orçamento
+          </a>
+        )}
+      </div>
+
+      <div class="flex flex-col gap-3">
+        {contato.whatsapp.map((whats) => (
+          <ContactCard
+            icon="brand-whatsapp"
+            label="WhatsApp"
+            value={whats.texto}
+            href={whats.url}
+            tone="whatsapp"
+            external
+          />
+        ))}
+        <ContactCard
+          icon="mail"
+          label="Email"
+          value={contato.email}
+          href={`mailto:${contato.email}`}
+          copyValue={contato.email}
+          valueStyle="text"
+        />
+      </div>
+    </div>
+  </section>
+</MainLayout>

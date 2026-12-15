@@ -1,0 +1,184 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import Img from "@/components/ui/Img.astro";
+import { buttonStyles } from "@/lib/button";
+import { CATEGORIA_LABELS, formatPrice, whatsappLink } from "@/lib/loja";
+import type { Produto } from "@/lib/produtos";
+
+interface Props {
+  produto: Produto;
+  whatsappUrl: string;
+}
+
+const { produto, whatsappUrl } = Astro.props;
+const { disponivel } = produto;
+const preco = formatPrice(produto.preco);
+const total = produto.imagens.length;
+const sizesLabelId = `tamanho-${produto.id}`;
+const mensagem = disponivel
+  ? `Olá! Vi o produto *${produto.nome}* (${preco}) na loja de vocês e tenho interesse. Podemos conversar?`
+  : `Olá! O produto *${produto.nome}* está esgotado na loja. Podem me avisar quando voltar?`;
+const arrow =
+  "bg-ink-950/70 text-bone hover:bg-brass hover:text-ink-950 absolute top-1/2 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 focus-visible:opacity-100 md:flex";
+---
+
+<article
+  data-product
+  data-categoria={produto.categoria}
+  data-nome={produto.nome}
+  data-preco={preco}
+  data-whatsapp={whatsappUrl}
+  class:list={[
+    "group bg-ink-900 relative flex flex-col overflow-hidden rounded-sm border transition-colors duration-500",
+    produto.destaque
+      ? "border-brass/35 hover:border-brass/70"
+      : "border-bone/10 hover:border-bone/25",
+  ]}
+>
+  <!-- Galeria: arraste no mobile, setas no desktop -->
+  <div class="bg-ink-850 relative">
+    <div
+      data-gallery
+      class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
+      aria-label={`Fotos de ${produto.nome}`}
+      role="region"
+    >
+      {produto.imagens.map((img) => (
+        <div class="relative aspect-square w-full shrink-0 snap-center">
+          <Img
+            src={img.src}
+            alt={img.alt}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            class:list={[
+              "absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-[1.03]",
+              !disponivel && "grayscale",
+            ]}
+          />
+        </div>
+      ))}
+    </div>
+
+    <!-- Selos -->
+    <div class="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+      {produto.destaque ? (
+        <span class="bg-brass text-ink-950 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] uppercase">
+          <Icon name="star" filled size={10} />
+          Destaque
+        </span>
+      ) : (
+        <span />
+      )}
+      {!disponivel && (
+        <span class="bg-ink-950/80 text-bone rounded-full px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.15em] uppercase backdrop-blur-sm">
+          Esgotado
+        </span>
+      )}
+    </div>
+
+    {total > 1 && (
+      <>
+        <button
+          type="button"
+          data-gallery-prev
+          aria-label="Foto anterior"
+          class={`${arrow} left-3`}
+        >
+          <Icon name="chevron-left" size={18} />
+        </button>
+        <button
+          type="button"
+          data-gallery-next
+          aria-label="Próxima foto"
+          class={`${arrow} right-3`}
+        >
+          <Icon name="chevron-right" size={18} />
+        </button>
+
+        <div class="bg-ink-950/60 absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full px-1.5 py-1 backdrop-blur-sm">
+          {produto.imagens.map((_, i) => (
+            <button
+              type="button"
+              data-gallery-dot={i}
+              aria-label={`Ver foto ${i + 1} de ${total}`}
+              aria-current={i === 0 ? "true" : "false"}
+              class="group/dot flex h-4 items-center px-0.5"
+            >
+              <span class="bg-bone/50 block h-1.5 w-1.5 rounded-full transition-all duration-300 group-aria-[current=true]/dot:bg-brass group-aria-[current=true]/dot:w-5" />
+            </button>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+
+  <!-- Conteúdo -->
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-brass font-mono text-[10px] tracking-[0.25em] uppercase">
+      {CATEGORIA_LABELS[produto.categoria] ?? produto.categoria}
+    </p>
+    <h2 class="font-display text-bone mt-1.5 text-2xl leading-tight font-extrabold tracking-tight uppercase">
+      {produto.nome}
+    </h2>
+    <p class="text-bone-muted mt-2 line-clamp-2 text-sm leading-relaxed">{produto.descricao}</p>
+
+    {disponivel && produto.tamanhos.length > 0 && (
+      <div class="mt-4">
+        <p
+          id={sizesLabelId}
+          class="text-bone-dim mb-2 font-mono text-[10px] tracking-[0.2em] uppercase"
+        >
+          Tamanho <span class="text-bone" data-size-label hidden />
+        </p>
+        <div role="radiogroup" aria-labelledby={sizesLabelId} class="flex flex-wrap gap-1.5">
+          {produto.tamanhos.map((tam) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked="false"
+              data-size={tam}
+              class="border-bone/15 text-bone-muted hover:border-bone/40 hover:text-bone aria-checked:border-brass aria-checked:bg-brass aria-checked:text-ink-950 h-9 min-w-10 rounded-sm border px-2.5 font-mono text-xs font-bold transition-colors"
+            >
+              {tam}
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="mt-auto pt-5">
+      <p
+        class:list={[
+          "font-display text-3xl font-black tracking-tight",
+          disponivel ? "text-brass" : "text-bone-dim line-through",
+        ]}
+      >
+        {preco}
+      </p>
+
+      {whatsappUrl && (
+        <a
+          href={whatsappLink(whatsappUrl, mensagem)}
+          data-order
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonStyles({
+            variant: disponivel ? "primary" : "outline",
+            className: "mt-4 w-full",
+          })}
+        >
+          {disponivel ? (
+            <>
+              <Icon name="brand-whatsapp" size={20} />
+              Tenho interesse
+            </>
+          ) : (
+            <>
+              <Icon name="bell" size={18} />
+              Avisar quando voltar
+            </>
+          )}
+        </a>
+      )}
+    </div>
+  </div>
+</article>

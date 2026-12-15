@@ -1,0 +1,65 @@
+---
+/** Rosa-dos-ventos: estrela de 8 pontas com mostrador */
+interface Props {
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { class: className = "", strokeWidth = 0.35 } = Astro.props;
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const polar = (radius: number, deg: number) => {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return [r2(radius * Math.cos(rad)), r2(radius * Math.sin(rad))] as const;
+};
+
+/** Estrela de 8 pontas: cardeais longas, colaterais curtas */
+const starPoints = Array.from({ length: 16 }, (_, i) => {
+  const radius = i % 2 === 1 ? 5.5 : i % 4 === 0 ? 41 : 27;
+  return polar(radius, i * 22.5).join(",");
+}).join(" ");
+
+/** Metade "sombreada" de cada ponta cardeal */
+const shadedHalves = [0, 90, 180, 270].map((deg) => {
+  const tip = polar(41, deg);
+  const side = polar(5.5, deg + 22.5);
+  return `M0,0 L${tip.join(",")} L${side.join(",")} Z`;
+});
+
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const deg = i * 5;
+  const major = deg % 45 === 0;
+  const [x1, y1] = polar(major ? 41.5 : 43, deg);
+  const [x2, y2] = polar(45, deg);
+  return { x1, y1, x2, y2, major };
+});
+---
+
+<svg
+  viewBox="-50 -50 100 100"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle r="48"></circle>
+  <circle r="45"></circle>
+  <circle r="33" stroke-dasharray="0.6 1.4"></circle>
+  <circle r="18"></circle>
+  {ticks.map((t) => (
+    <line
+      x1={t.x1}
+      y1={t.y1}
+      x2={t.x2}
+      y2={t.y2}
+      stroke-width={t.major ? strokeWidth * 2 : strokeWidth}
+    />
+  ))}
+  <polygon points={starPoints} stroke-linejoin="round"></polygon>
+  {shadedHalves.map((d) => (
+    <path d={d} fill="currentColor" fill-opacity="0.18" />
+  ))}
+  <circle r="2.2" fill="currentColor"></circle>
+</svg>

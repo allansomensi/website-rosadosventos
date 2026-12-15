@@ -1,0 +1,4 @@
+# Redirecionamentos permanentes de URLs antigas (formato: origem destino código)
+
+# O Next gerava /sitemap.xml; o Astro gera um índice de sitemaps
+/sitemap.xml /sitemap-index.xml 301

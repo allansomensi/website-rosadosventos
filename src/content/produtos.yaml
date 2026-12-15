@@ -1,0 +1,42 @@
+# Produtos da loja. Ordem no site: destaques primeiro, depois pelo campo
+# "ordem" (1 = primeiro) e, em caso de empate, pelo nome.
+# categoria: vestuario, acessorios, decoracao ou outros
+# tamanhos: PP, P, M, G, GG, XGG ou Único (apague a linha se não houver)
+- id: camiseta-preta
+  ordem: 1
+  nome: Camiseta Preta
+  categoria: vestuario
+  descricao: Camiseta da banda na cor preta.
+  preco: 80
+  tamanhos: [PP, P, M, G, GG, XGG]
+  destaque: false
+  disponivel: true
+  imagens:
+    - src: ../assets/loja/camiseta-preta.png
+      alt: Camiseta preta
+
+- id: camiseta-branca
+  ordem: 2
+  nome: Camiseta Branca
+  categoria: vestuario
+  descricao: Camiseta da banda na cor branca.
+  preco: 80
+  tamanhos: [PP, P, M, G, GG, XGG]
+  destaque: false
+  disponivel: true
+  imagens:
+    - src: ../assets/loja/camiseta-branca.png
+      alt: Camiseta branca
+
+- id: camiseta-rosa
+  ordem: 3
+  nome: Camiseta Rosa
+  categoria: vestuario
+  descricao: Camiseta da banda na cor rosa.
+  preco: 80
+  tamanhos: [PP, P, M, G, GG, XGG]
+  destaque: false
+  disponivel: true
+  imagens:
+    - src: ../assets/loja/camiseta-rosa.png
+      alt: Camiseta rosa

@@ -1,0 +1,110 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+import { buttonStyles } from "@/lib/button";
+import type { Show } from "@/lib/shows";
+import ShowModal from "./ShowModal.astro";
+
+interface Props {
+  show: Show;
+  isNext: boolean;
+  /** Escondido pelo "Ver mais" */
+  collapsed: boolean;
+}
+
+const { show, isNext, collapsed } = Astro.props;
+const dialogId = `show-${show.id}`;
+const canBuy = show.ingressos && show.status === "confirmado";
+---
+
+<li
+  class="group border-bone/10 relative border-b"
+  data-show-item
+  data-expira={show.expira.toISOString()}
+  data-cancelado={show.cancelado ? "" : undefined}
+  hidden={collapsed}
+>
+  <!-- Linha inteira clicável: abre os detalhes -->
+  <button
+    type="button"
+    data-dialog-open={dialogId}
+    aria-haspopup="dialog"
+    aria-label={`Ver detalhes do show em ${show.local}, ${show.cidadeUf}, ${show.diaSemana} ${show.dia} de ${show.mes}`}
+    class="focus-visible:ring-brass absolute inset-0 z-0 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+  ></button>
+
+  <span
+    aria-hidden="true"
+    class="bg-brass absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 transition-transform duration-500 ease-(--ease-out-expo) group-hover:scale-y-100"
+  ></span>
+
+  <div class="group-hover:bg-ink-850/70 pointer-events-none relative grid grid-cols-[auto_1fr_auto] items-center gap-4 py-5 transition-colors duration-300 sm:gap-8 sm:px-5 sm:py-7">
+    <!-- Data -->
+    <div class="flex w-14 flex-col items-center sm:w-20">
+      <span class="font-display text-bone group-hover:text-brass text-[2.75rem] leading-[0.85] font-black transition-colors sm:text-6xl">
+        {show.dia}
+      </span>
+      <span class="text-brass mt-1 font-mono text-[10px] font-bold tracking-[0.2em] uppercase sm:text-xs">
+        {show.mes}
+      </span>
+    </div>
+
+    <!-- Info -->
+    <div class="min-w-0">
+      <p class="text-bone-dim flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] tracking-[0.18em] uppercase sm:text-[11px]">
+        <span
+          data-next-badge
+          hidden={!isNext}
+          class="bg-brass/15 text-brass rounded-full px-2 py-0.5"
+        >
+          Próximo
+        </span>
+        {show.status !== "confirmado" && (
+          <span class="bg-rose/15 text-rose rounded-full px-2 py-0.5">
+            {show.cancelado ? "Cancelado" : "Esgotado"}
+          </span>
+        )}
+        <span>
+          {show.diaSemana} · {show.horario}
+        </span>
+      </p>
+      <h3
+        class:list={[
+          "font-display mt-1 line-clamp-2 text-2xl leading-tight font-extrabold tracking-tight uppercase sm:text-4xl",
+          show.cancelado
+            ? "text-bone-muted decoration-rose/70 line-through decoration-2"
+            : "text-bone",
+        ]}
+      >
+        {show.local}
+      </h3>
+      <p class="text-bone-muted truncate text-sm sm:text-base">{show.cidadeUf}</p>
+    </div>
+
+    <!-- Ações -->
+    <div class="flex items-center gap-3">
+      {canBuy && (
+        <a
+          href={show.ingressos}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Comprar ingresso para ${show.local}`}
+          class={buttonStyles({
+            size: "sm",
+            className: "pointer-events-auto relative z-10 max-sm:w-10 max-sm:px-0",
+          })}
+        >
+          <Icon name="ticket" size={20} class="shrink-0" />
+          <span class="hidden sm:inline">Ingressos</span>
+        </a>
+      )}
+      <span
+        aria-hidden="true"
+        class="border-bone/15 text-bone-muted group-hover:border-brass group-hover:text-brass hidden h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 group-hover:rotate-90 sm:flex"
+      >
+        <Icon name="plus" size={18} />
+      </span>
+    </div>
+  </div>
+
+  <ShowModal show={show} id={dialogId} isNext={isNext} />
+</li>

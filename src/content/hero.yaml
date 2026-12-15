@@ -1,0 +1,12 @@
+# Banner principal da home
+subtitulo: Banda Cover
+titulo: A Energia do Pop Rock
+destaque: Ao Vivo
+botao:
+  texto: Confira a Agenda
+  link: "#agenda"
+imagem:
+  # Recortes já prontos: paisagem (desktop) e retrato (celular)
+  desktop: ../assets/hero/banda-desktop.jpg
+  mobile: ../assets/hero/banda-mobile.jpg
+  alt: Foto da banda

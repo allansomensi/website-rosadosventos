@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# AGENDA DE SHOWS
+#
+# Um item por show, começando com "- data:". A ordem no arquivo não importa:
+# o site ordena por data. Shows que já passaram somem sozinhos do site
+# (no build e também no navegador do visitante), então não precisa apagar.
+#
+# Exemplo comentado (copie, tire os "#" do começo das linhas e preencha):
+#
+# - data: 2027-03-20            # obrigatório. Dia do show: ANO-MÊS-DIA
+#   hora: "21:30"               # opcional. Horário de Brasília, com aspas.
+#                               #   Sem hora, o site mostra "A confirmar"
+#   local: Bar do Alce          # obrigatório. Nome do local ou do evento
+#   cidade: Bento Gonçalves     # obrigatório
+#   uf: RS                      # obrigatório. Sigla do estado (2 letras)
+#   endereco: Rua Exemplo, 123 - Centro   # opcional
+#   mapa: https://maps.app.goo.gl/xxxx    # opcional. Link do Google Maps
+#   ingressos: https://www.sympla.com.br/xxxx   # opcional. Link de venda
+#   status: confirmado          # opcional. confirmado (padrão), esgotado
+#                               #   ou cancelado
+#   observacao: Entrada franca até as 22h   # opcional. Texto curto
+#
+# ---------------------------------------------------------------------------
+
+- data: 2026-10-17
+  hora: "19:30"
+  local: Foto à Moda Antiga (Acústico)
+  cidade: Bento Gonçalves
+  uf: RS
+  mapa: https://maps.app.goo.gl/5zdFUtD1gPRt47oU7

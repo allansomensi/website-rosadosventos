@@ -1,0 +1,30 @@
+---
+import CompassRose from "@/components/ui/CompassRose.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { buttonStyles } from "@/lib/button";
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="O endereço acessado não existe ou foi removido."
+  noindex
+  preloadSans
+>
+  <main class="bg-ink-950 text-bone relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 text-center">
+    <CompassRose class="text-brass/12 animate-spin-slow absolute -z-10 w-[min(130vw,760px)]" />
+    <p class="text-brass font-mono text-[11px] tracking-[0.3em] uppercase">Erro 404</p>
+    <h1 class="font-display mt-4 text-[clamp(3.5rem,14vw,9rem)] leading-[0.85] font-black uppercase">
+      Página não
+      <span class="text-brass-gradient block">encontrada</span>
+    </h1>
+    <p class="text-bone-muted mt-6 max-w-sm">O endereço acessado não existe ou foi removido.</p>
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class={buttonStyles({ size: "lg" })}>
+        Voltar ao início
+      </a>
+      <a href="/#agenda" class={buttonStyles({ variant: "outline", size: "lg" })}>
+        Ver a agenda
+      </a>
+    </div>
+  </main>
+</BaseLayout>

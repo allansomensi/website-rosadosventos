@@ -1,0 +1,42 @@
+---
+/**
+ * Ícone do Tabler renderizado no build como SVG inline (zero JavaScript).
+ * Nomes em https://tabler.io/icons
+ */
+import filledNodes from "@tabler/icons/tabler-nodes-filled.json";
+import outlineNodes from "@tabler/icons/tabler-nodes-outline.json";
+
+type Nodes = Record<string, [string, Record<string, string>][]>;
+
+interface Props {
+  name: string;
+  size?: number;
+  stroke?: number;
+  filled?: boolean;
+  class?: string;
+}
+
+const { name, size = 24, stroke = 2, filled = false, class: className } = Astro.props;
+const nodes = (filled ? filledNodes : outlineNodes) as unknown as Nodes;
+const icon = nodes[name];
+if (!icon) throw new Error(`Ícone "${name}" não existe no Tabler`);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  class:list={["tabler-icon", `tabler-icon-${name}`, className]}
+  fill={filled ? "currentColor" : "none"}
+  stroke={filled ? "none" : "currentColor"}
+  stroke-width={filled ? undefined : stroke}
+  stroke-linecap={filled ? undefined : "round"}
+  stroke-linejoin={filled ? undefined : "round"}
+>
+  {icon.map(([Tag, attrs]) => (
+    <Tag {...attrs} />
+  ))}
+</svg>

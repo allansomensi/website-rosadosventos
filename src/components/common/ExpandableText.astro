@@ -1,0 +1,48 @@
+---
+/** Texto longo com "ler mais" / "ler menos" */
+interface Props {
+  text: string;
+  maxLength?: number;
+}
+
+const { text, maxLength = 100 } = Astro.props;
+const long = text.length > maxLength;
+
+// Corta na última palavra inteira para não quebrar no meio
+const cut = text.slice(0, maxLength);
+const lastSpace = cut.lastIndexOf(" ");
+const truncated = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trim();
+---
+
+{long ? (
+  <span data-expandable>
+    <span data-expandable-short>{truncated}…</span>
+    <span data-expandable-full hidden>
+      {text}
+    </span>{" "}
+    <button
+      type="button"
+      aria-expanded="false"
+      class="text-brass hover:text-brass-bright decoration-brass/40 inline font-medium whitespace-nowrap underline underline-offset-4 transition-colors"
+    >
+      ler mais
+    </button>
+  </span>
+) : (
+  text
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-expandable]").forEach((root) => {
+    const short = root.querySelector<HTMLElement>("[data-expandable-short]")!;
+    const full = root.querySelector<HTMLElement>("[data-expandable-full]")!;
+    const button = root.querySelector("button")!;
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "ler menos" : "ler mais";
+      short.hidden = expanded;
+      full.hidden = !expanded;
+    });
+  });
+</script>

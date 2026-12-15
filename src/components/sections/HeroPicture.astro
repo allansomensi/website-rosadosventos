@@ -1,0 +1,84 @@
+---
+/**
+ * Imagem do hero com direção de arte: recorte paisagem no desktop e retrato
+ * no mobile. Gera AVIF + WebP e, com `preload`, as tags <link rel=preload>
+ * (fetchpriority=high) da imagem LCP.
+ */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  desktop: ImageMetadata;
+  mobile: ImageMetadata;
+  alt: string;
+  /** Renderiza só os <link rel=preload> (para o <head>) */
+  preload?: boolean;
+}
+
+const { desktop, mobile, alt, preload = false } = Astro.props;
+const DESKTOP_MEDIA = "(min-width: 768px)";
+const MOBILE_MEDIA = "(max-width: 767px)";
+const BREAKPOINTS = [480, 640, 750, 828, 960, 1080, 1280, 1600, 1920];
+const widthsFor = (img: ImageMetadata) => [...BREAKPOINTS.filter((w) => w < img.width), img.width];
+
+const build = (src: ImageMetadata, format: "avif" | "webp") =>
+  getImage({ src, format, widths: widthsFor(src), sizes: "100vw" });
+
+const [desktopAvif, desktopWebp, mobileAvif, mobileWebp] = await Promise.all([
+  build(desktop, "avif"),
+  build(desktop, "webp"),
+  build(mobile, "avif"),
+  build(mobile, "webp"),
+]);
+---
+
+{preload ? (
+  <>
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media={MOBILE_MEDIA}
+      imagesrcset={mobileAvif.srcSet.attribute}
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      media={DESKTOP_MEDIA}
+      imagesrcset={desktopAvif.srcSet.attribute}
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+  </>
+) : (
+  <picture>
+    <source
+      media={DESKTOP_MEDIA}
+      type="image/avif"
+      srcset={desktopAvif.srcSet.attribute}
+      sizes="100vw"
+    />
+    <source
+      media={DESKTOP_MEDIA}
+      type="image/webp"
+      srcset={desktopWebp.srcSet.attribute}
+      sizes="100vw"
+    />
+    <source type="image/avif" srcset={mobileAvif.srcSet.attribute} sizes="100vw" />
+    <img
+      src={mobileWebp.src}
+      srcset={mobileWebp.srcSet.attribute}
+      sizes="100vw"
+      width={mobile.width}
+      height={mobile.height}
+      alt={alt}
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="animate-hero-zoom absolute inset-0 h-full w-full object-cover"
+    />
+  </picture>
+)}

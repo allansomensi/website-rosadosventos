@@ -1,0 +1,77 @@
+---
+import CopyButton from "@/components/ui/CopyButton.astro";
+import Icon from "@/components/ui/Icon.astro";
+
+interface Props {
+  icon: string;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+  copyValue?: string;
+  tone?: "brass" | "whatsapp";
+  /** "text" para valores longos, como e-mails */
+  valueStyle?: "display" | "text";
+}
+
+const {
+  icon,
+  label,
+  value,
+  href,
+  external = false,
+  copyValue,
+  tone = "brass",
+  valueStyle = "display",
+} = Astro.props;
+
+const toneClasses =
+  tone === "whatsapp"
+    ? "group-hover:bg-whatsapp group-hover:text-ink-950"
+    : "group-hover:bg-brass group-hover:text-ink-950";
+const [user, ...domain] = value.split("@");
+---
+
+<div class="group border-bone/10 bg-ink-950/60 hover:border-bone/25 hover:bg-ink-850 relative flex items-center gap-4 rounded-sm border p-4 transition-colors duration-300 sm:gap-5 sm:p-5">
+  <span
+    class={`bg-ink-800 text-brass flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-colors duration-300 sm:h-14 sm:w-14 ${toneClasses}`}
+  >
+    <Icon name={icon} size={26} stroke={1.75} />
+  </span>
+
+  <div class="min-w-0 flex-1">
+    <p class="text-bone-dim font-mono text-[10px] tracking-[0.25em] uppercase">{label}</p>
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      class={`text-bone mt-0.5 block after:absolute after:inset-0 ${
+        valueStyle === "display"
+          ? "font-display truncate text-xl font-bold tracking-wide sm:text-2xl"
+          : "text-[15px] font-semibold wrap-break-word sm:text-base"
+      }`}
+    >
+      {valueStyle === "text" && domain.length > 0 ? (
+        <>
+          {user}@<wbr />
+          {domain.join("@")}
+        </>
+      ) : (
+        value
+      )}
+    </a>
+  </div>
+
+  {copyValue ? (
+    <CopyButton
+      value={copyValue}
+      label={`Copiar ${label.toLowerCase()}`}
+      class="relative z-10 shrink-0"
+    />
+  ) : (
+    <Icon
+      name="arrow-up-right"
+      size={22}
+      class="text-bone-dim group-hover:text-bone shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    />
+  )}
+</div>

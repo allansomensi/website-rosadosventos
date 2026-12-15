@@ -1,0 +1,17 @@
+# Contatos da banda (usados no rodapé, na seção Contato, na loja e na área
+# do contratante). O primeiro WhatsApp é o usado nos botões de pedido.
+titulo: Contato para Shows
+subtitulo: Leve a energia da Rosa dos Ventos para o seu evento!
+email: contato@bandarosadosventos.com.br
+whatsapp:
+  - texto: (54) 9973-9146 (Jordano)
+    url: https://wa.me/555499739146
+  - texto: (54) 9629-9223 (Raquel)
+    url: https://wa.me/555496299223
+redes:
+  - plataforma: instagram
+    url: http://instagram.com/bandarosadosventosbg
+  - plataforma: facebook
+    url: https://www.facebook.com/people/Banda-Rosa-dos-Ventos/61574037608147/
+  - plataforma: youtube
+    url: https://www.youtube.com/@bandarosadosventos

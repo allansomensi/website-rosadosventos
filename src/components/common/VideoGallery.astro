@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "@/components/ui/Icon.astro";
+import VideoThumb from "./VideoThumb.astro";
+
+type Video = CollectionEntry<"contratante">["data"]["videos"][number];
+
+interface Props {
+  videos: Video[];
+}
+
+const { videos } = Astro.props;
+const featureFirst = videos.length % 2 === 1;
+
+function getYoutubeId(url: string) {
+  const match = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/,
+  );
+  return match?.[1] ?? null;
+}
+
+const classes = "group bg-ink-850 relative block aspect-video w-full overflow-hidden rounded-sm";
+---
+
+<ul class="grid grid-cols-1 gap-5 md:grid-cols-2">
+  {videos.map((video, index) => {
+    const id = getYoutubeId(video.youtube);
+    const featured = featureFirst && index === 0 && videos.length > 1;
+    return (
+      <li class={featured ? "md:col-span-2" : undefined}>
+        {id ? (
+          <button
+            type="button"
+            data-dialog-open="video-player"
+            data-video-id={id}
+            data-video-title={video.titulo}
+            class={classes}
+          >
+            <span class="sr-only">Assistir: </span>
+            <VideoThumb video={video} index={index} featured={featured} />
+          </button>
+        ) : (
+          <a href={video.youtube} target="_blank" rel="noopener noreferrer" class={classes}>
+            <span class="sr-only">Assistir: </span>
+            <VideoThumb video={video} index={index} featured={featured} />
+            <span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<!-- Player: o iframe do YouTube (sem cookies) só é criado ao abrir -->
+<dialog
+  id="video-player"
+  data-dialog
+  data-video-player
+  aria-label="Vídeo"
+  class="backdrop:bg-ink-950/90 m-auto w-full max-w-5xl bg-transparent p-4 backdrop:backdrop-blur-md sm:p-8"
+>
+  <div class="animate-fade-in">
+    <div class="mb-3 flex items-center justify-between gap-4">
+      <p class="font-display text-bone truncate text-xl font-bold uppercase" data-video-heading></p>
+      <button
+        type="button"
+        data-dialog-close
+        aria-label="Fechar vídeo"
+        class="bg-ink-800 text-bone hover:bg-brass hover:text-ink-950 flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors"
+      >
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+    <div class="bg-ink-900 relative aspect-video overflow-hidden rounded-sm" data-video-frame></div>
+  </div>
+</dialog>
+
+<script>
+  import "@/scripts/dialogs";
+
+  const player = document.querySelector<HTMLDialogElement>("[data-video-player]");
+  if (player) {
+    const heading = player.querySelector<HTMLElement>("[data-video-heading]")!;
+    const frame = player.querySelector<HTMLElement>("[data-video-frame]")!;
+
+    player.addEventListener("dialog:open", (event) => {
+      const trigger = (event as CustomEvent<HTMLElement>).detail;
+      const { videoId, videoTitle = "Vídeo Rosa dos Ventos" } = trigger.dataset;
+      if (!videoId) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      iframe.title = videoTitle;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.className = "absolute inset-0 h-full w-full";
+      frame.replaceChildren(iframe);
+      heading.textContent = videoTitle;
+      player.setAttribute("aria-label", videoTitle);
+    });
+    // Fechar remove o iframe e interrompe o vídeo
+    player.addEventListener("dialog:closed", () => frame.replaceChildren());
+  }
+</script>

@@ -1,0 +1,10 @@
+# Só instala versões publicadas há pelo menos 1 dia (proteção contra
+# pacotes comprometidos). Se uma versão for bloqueada, ajuste o range no
+# package.json em vez de criar exceção.
+minimumReleaseAge: 1440
+
+# Pacotes autorizados a rodar scripts de instalação (binários nativos do
+# Wrangler). Todo o resto fica bloqueado.
+allowBuilds:
+  esbuild: true
+  workerd: true

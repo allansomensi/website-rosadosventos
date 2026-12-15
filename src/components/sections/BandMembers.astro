@@ -1,0 +1,60 @@
+---
+import { getCollection } from "astro:content";
+import ExpandableText from "@/components/common/ExpandableText.astro";
+import Img from "@/components/ui/Img.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+
+const members = (await getCollection("musicos")).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+{members.length > 0 && (
+  <section
+    id="musicos"
+    aria-labelledby="members-title"
+    class="bg-ink-950 relative overflow-hidden pt-4 pb-20 sm:pb-28 lg:pb-36"
+  >
+    <div class="container-site">
+      <SectionHeading
+        id="members-title"
+        eyebrow="Formação"
+        title="Os músicos"
+        class="reveal mb-10 sm:mb-14"
+      />
+
+      <ul class="reveal rail sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0">
+        {members.map(({ data: member }) => (
+          <li class="group w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
+            <div class="bg-ink-850 relative aspect-4/5 overflow-hidden rounded-sm">
+              <Img
+                src={member.foto}
+                alt={member.alt}
+                sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 33vw"
+                class="absolute inset-0 h-full w-full object-cover object-top transition-[filter,transform] duration-700 ease-(--ease-out-expo) group-hover:scale-[1.04] group-hover:grayscale-0 [@media(hover:hover)]:grayscale-[0.85]"
+              />
+              <div
+                aria-hidden="true"
+                class="from-ink-950 via-ink-950/30 absolute inset-0 bg-linear-to-t via-40% to-transparent"
+              />
+              <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                <p class="text-brass font-mono text-[10px] tracking-[0.25em] uppercase sm:text-[11px]">
+                  {member.funcao}
+                </p>
+                <h3 class="font-display text-bone mt-1 text-3xl leading-[0.95] font-extrabold tracking-tight uppercase sm:text-4xl">
+                  {member.nome}
+                </h3>
+              </div>
+              <span
+                aria-hidden="true"
+                class="border-bone/10 group-hover:border-brass/50 pointer-events-none absolute inset-0 rounded-sm border transition-colors duration-500"
+              />
+            </div>
+
+            <p class="text-bone-muted mt-4 text-sm leading-relaxed text-pretty">
+              <ExpandableText text={member.descricao} maxLength={120} />
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,113 @@
+---
+import { getCollection } from "astro:content";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Img from "@/components/ui/Img.astro";
+import { buttonStyles } from "@/lib/button";
+import { formatPrice } from "@/lib/loja";
+import { sortProdutos } from "@/lib/produtos";
+
+const produtos = sortProdutos(await getCollection("produtos"))
+  .filter((p) => p.disponivel)
+  .slice(0, 3);
+
+const FAN_POSITIONS = [
+  "z-20 rotate-0 group-hover:-translate-y-2",
+  "z-10 -translate-x-[38%] -rotate-[9deg] translate-y-4 group-hover:-translate-x-[48%] group-hover:-rotate-12",
+  "z-10 translate-x-[38%] rotate-[9deg] translate-y-4 group-hover:translate-x-[48%] group-hover:rotate-12",
+];
+
+const FALLBACK_ITEMS = [
+  { label: "Camisetas", icon: "shirt" },
+  { label: "Bonés", icon: "brand-redhat" },
+  { label: "Canecas", icon: "mug" },
+];
+---
+
+<section aria-labelledby="loja-promo-title" class="bg-ink-950 py-20 sm:py-28">
+  <div class="container-site">
+    <div class="reveal border-brass/20 from-ink-850 to-ink-950 relative isolate overflow-hidden rounded-sm border bg-linear-to-br px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+      <div
+        aria-hidden="true"
+        class="bg-brass/15 absolute -right-20 -bottom-40 -z-10 h-[480px] w-[480px] rounded-full blur-[120px]"
+      ></div>
+      <p
+        aria-hidden="true"
+        class="font-display text-outline text-bone/10 absolute -top-6 -left-2 -z-10 text-[11rem] leading-none font-black tracking-tight uppercase select-none sm:text-[16rem]"
+      >
+        Merch
+      </p>
+
+      <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <Eyebrow>Produtos oficiais</Eyebrow>
+          <h2
+            id="loja-promo-title"
+            class="font-display text-bone mt-4 text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.88] font-extrabold tracking-tight uppercase"
+          >
+            Vista as cores <span class="text-brass-gradient block">da banda.</span>
+          </h2>
+          <p class="text-bone-muted mt-6 max-w-md text-base leading-relaxed sm:text-lg">
+            Camisetas, bonés, canecas e outros produtos oficiais da banda. Os pedidos são feitos
+            pelo WhatsApp.
+          </p>
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <a href="/loja" class={buttonStyles({ size: "lg" })}>
+              Ver a loja
+              <Icon
+                name="arrow-right"
+                size={20}
+                stroke={2.25}
+                class="transition-transform duration-300 group-hover/btn:translate-x-1"
+              />
+            </a>
+            <p class="text-bone-dim flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase">
+              <Icon name="brand-whatsapp" size={16} class="text-whatsapp" />
+              Pedido via WhatsApp
+            </p>
+          </div>
+        </div>
+
+        <!-- Leque de produtos -->
+        <a
+          href="/loja"
+          tabindex="-1"
+          aria-hidden="true"
+          class="group relative mx-auto flex h-80 w-full max-w-md items-center justify-center sm:h-96"
+        >
+          {produtos.length > 0
+            ? produtos.map((produto, i) => (
+                <div
+                  class={`bg-ink-800 border-bone/10 absolute w-[52%] overflow-hidden rounded-sm border p-2 pb-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] transition-transform duration-700 ease-(--ease-out-expo) ${FAN_POSITIONS[i]}`}
+                >
+                  <div class="bg-ink-900 relative aspect-4/5 overflow-hidden rounded-xs">
+                    <Img
+                      src={produto.imagens[0]!.src}
+                      alt=""
+                      sizes="240px"
+                      class="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </div>
+                  <p class="font-display text-bone mt-2 truncate px-1 text-base font-bold uppercase">
+                    {produto.nome}
+                  </p>
+                  <p class="text-brass px-1 font-mono text-xs">{formatPrice(produto.preco)}</p>
+                </div>
+              ))
+            : FALLBACK_ITEMS.map(({ label, icon }, i) => (
+                <div
+                  class={`bg-ink-800 border-bone/10 absolute flex aspect-4/5 w-[46%] flex-col items-center justify-center gap-4 rounded-sm border shadow-[0_30px_60px_-20px_rgb(0_0_0/0.9)] transition-transform duration-700 ease-(--ease-out-expo) ${FAN_POSITIONS[i]}`}
+                >
+                  <span class="bg-brass/10 text-brass flex h-16 w-16 items-center justify-center rounded-full">
+                    <Icon name={icon} size={32} stroke={1.5} />
+                  </span>
+                  <span class="font-display text-bone text-2xl font-bold tracking-wide uppercase">
+                    {label}
+                  </span>
+                </div>
+              ))}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

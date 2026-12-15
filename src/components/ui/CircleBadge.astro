@@ -1,0 +1,30 @@
+---
+import CompassRose from "./CompassRose.astro";
+
+/** Selo circular com texto girando ao redor de uma rosa-dos-ventos */
+interface Props {
+  text?: string;
+  class?: string;
+}
+
+const { text = "Rosa dos Ventos ✦ Pop Rock ao vivo ✦ ", class: className = "" } = Astro.props;
+---
+
+<div aria-hidden="true" class={className}>
+  <div class="bg-ink-950 border-brass/40 relative flex h-full w-full items-center justify-center rounded-full border">
+    <svg
+      viewBox="0 0 100 100"
+      class="animate-spin-slow absolute inset-0 h-full w-full [animation-duration:24s]"
+    >
+      <defs>
+        <path id="circle-badge-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"></path>
+      </defs>
+      <text class="fill-brass font-mono text-[8.6px] tracking-[0.18em] uppercase">
+        <textPath href="#circle-badge-path" textLength="238" lengthAdjust="spacing">
+          {text}
+        </textPath>
+      </text>
+    </svg>
+    <CompassRose class="text-brass h-[42%] w-[42%]" strokeWidth={1} />
+  </div>
+</div>

@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "@/components/ui/Icon.astro";
+import Img from "@/components/ui/Img.astro";
+
+interface Props {
+  video: CollectionEntry<"contratante">["data"]["videos"][number];
+  index: number;
+  featured: boolean;
+}
+
+const { video, index, featured } = Astro.props;
+---
+
+<Img
+  src={video.miniatura}
+  alt=""
+  sizes={featured ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
+  class="absolute inset-0 h-full w-full object-cover opacity-80 transition-[opacity,transform] duration-700 ease-(--ease-out-expo) group-hover:scale-105 group-hover:opacity-100"
+/>
+<span
+  aria-hidden="true"
+  class="from-ink-950 via-ink-950/30 absolute inset-0 bg-linear-to-t to-transparent"
+></span>
+<span class="absolute inset-0 flex items-center justify-center">
+  <span class="bg-brass text-ink-950 flex h-16 w-16 items-center justify-center rounded-full shadow-[0_0_0_10px_rgb(220_168_92/0.15)] transition-all duration-500 ease-(--ease-out-expo) group-hover:scale-110 group-hover:shadow-[0_0_0_16px_rgb(220_168_92/0.2)] sm:h-20 sm:w-20">
+    <Icon name="player-play" filled size={28} class="ml-1" />
+  </span>
+</span>
+<span class="absolute inset-x-0 bottom-0 p-5 text-left sm:p-6">
+  <span class="text-brass block font-mono text-[10px] tracking-[0.25em] uppercase">
+    Vídeo {String(index + 1).padStart(2, "0")}
+  </span>
+  <span class="font-display text-bone mt-1 block text-2xl leading-tight font-extrabold uppercase sm:text-3xl">
+    {video.titulo}
+  </span>
+</span>
+<span
+  aria-hidden="true"
+  class="border-bone/10 group-hover:border-brass/50 pointer-events-none absolute inset-0 rounded-sm border transition-colors duration-500"
+></span>

@@ -1,0 +1,117 @@
+---
+import ShowCard from "@/components/common/ShowCard.astro";
+import CompassRose from "@/components/ui/CompassRose.astro";
+import Icon from "@/components/ui/Icon.astro";
+import SectionHeading from "@/components/ui/SectionHeading.astro";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { buttonStyles } from "@/lib/button";
+import { showJsonLd, type Show } from "@/lib/shows";
+import { SITE_URL } from "@/lib/site";
+
+interface Props {
+  shows: Show[];
+}
+
+/** Recolhe a lista a partir de 9 datas, mostrando as 6 primeiras */
+const INITIAL_COUNT = 6;
+const COLLAPSE_THRESHOLD = 9;
+
+const { shows } = Astro.props;
+const confirmed = shows.filter((show) => !show.cancelado).length;
+const nextId = shows.find((show) => !show.cancelado)?.id;
+const collapsible = shows.length >= COLLAPSE_THRESHOLD;
+const jsonLd = JSON.stringify(
+  shows.map((show) => showJsonLd(show, `${SITE_URL}/og-image.jpg`)),
+).replace(/</g, "\\u003c");
+---
+
+<section
+  id="agenda"
+  aria-labelledby="agenda-title"
+  class="bg-ink-900 relative overflow-hidden py-20 sm:py-28"
+  data-agenda
+  data-initial-count={INITIAL_COUNT}
+  data-collapse-threshold={COLLAPSE_THRESHOLD}
+>
+  <CompassRose class="text-bone/3 pointer-events-none absolute -top-40 -left-40 w-[640px]" />
+
+  <div class="container-site relative">
+    <SectionHeading
+      id="agenda-title"
+      eyebrow={`Temporada ${new Date().getFullYear()}`}
+      title="Próximos shows"
+      class="reveal mb-10 sm:mb-14"
+    >
+      <p
+        slot="action"
+        data-agenda-counter
+        hidden={confirmed === 0}
+        class="text-bone-muted font-mono text-xs tracking-[0.2em] uppercase"
+      >
+        <span
+          class="text-bone font-display mr-2 text-4xl font-black tracking-normal"
+          data-agenda-count
+        >
+          {String(confirmed).padStart(2, "0")}
+        </span>
+        <span data-agenda-count-label>
+          {confirmed === 1 ? "data confirmada" : "datas confirmadas"}
+        </span>
+      </p>
+    </SectionHeading>
+
+    <div class="reveal" data-agenda-list hidden={shows.length === 0}>
+      <ul class="border-bone/10 border-t">
+        {shows.map((show, i) => (
+          <ShowCard
+            show={show}
+            isNext={show.id === nextId}
+            collapsed={collapsible && i >= INITIAL_COUNT}
+          />
+        ))}
+      </ul>
+
+      <div class="mt-10 flex justify-center" data-agenda-more-wrapper hidden={!collapsible}>
+        <button
+          type="button"
+          data-agenda-more
+          aria-expanded="false"
+          class={buttonStyles({ variant: "outline", className: "group/more" })}
+        >
+          <span data-agenda-more-label>Ver mais {shows.length - INITIAL_COUNT} datas</span>
+          <Icon
+            name="chevron-down"
+            size={18}
+            class="transition-transform duration-300 group-aria-expanded/more:rotate-180"
+          />
+        </button>
+      </div>
+
+      <p class="text-bone-dim mt-6 text-center font-mono text-[11px] tracking-[0.2em] uppercase">
+        Toque em um show para ver detalhes
+      </p>
+    </div>
+
+    <div
+      data-agenda-empty
+      hidden={shows.length > 0}
+      class="reveal border-bone/12 flex flex-col items-center rounded-sm border border-dashed px-6 py-16 text-center sm:py-20"
+    >
+      <CompassRose class="text-brass/70 animate-spin-slow h-16 w-16" />
+      <p class="font-display text-bone mt-6 text-3xl font-extrabold uppercase sm:text-4xl">
+        Nenhum show agendado
+      </p>
+      <p class="text-bone-muted mt-3 max-w-md">
+        As próximas datas serão divulgadas aqui e nas redes sociais da banda.
+      </p>
+      <SocialLinks class="mt-8 justify-center" />
+    </div>
+  </div>
+
+  {shows.length > 0 && <script type="application/ld+json" set:html={jsonLd} />}
+</section>
+
+<script>
+  import "@/scripts/agenda";
+  import "@/scripts/dialogs";
+</script>

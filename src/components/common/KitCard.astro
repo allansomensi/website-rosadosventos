@@ -1,0 +1,51 @@
+---
+import Icon from "@/components/ui/Icon.astro";
+
+interface Props {
+  href: string;
+  icon: string;
+  label: string;
+  title: string;
+  text: string;
+  cta: string;
+  primary?: boolean;
+}
+
+const { href, icon, label, title, text, cta, primary = false } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    "group relative flex flex-col overflow-hidden rounded-sm border p-6 transition-colors duration-300 sm:p-8",
+    primary
+      ? "border-brass/40 from-brass/15 hover:border-brass bg-linear-to-br to-transparent"
+      : "border-bone/10 bg-ink-900/70 hover:border-bone/30",
+  ]}
+>
+  <div class="flex items-start justify-between gap-4">
+    <span
+      class:list={[
+        "flex h-14 w-14 items-center justify-center rounded-full",
+        primary ? "bg-brass text-ink-950" : "bg-ink-800 text-brass",
+      ]}
+    >
+      <Icon name={icon} size={28} stroke={1.5} />
+    </span>
+    <Icon
+      name="arrow-up-right"
+      size={24}
+      class="text-bone-dim group-hover:text-brass transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    />
+  </div>
+  <p class="text-brass mt-8 font-mono text-[10px] tracking-[0.25em] uppercase">{label}</p>
+  <h2 class="font-display text-bone mt-1 text-3xl leading-none font-extrabold uppercase sm:text-4xl">
+    {title}
+  </h2>
+  <p class="text-bone-muted mt-3 text-sm leading-relaxed sm:text-base">{text}</p>
+  <span class="font-display text-bone group-hover:text-brass mt-6 text-lg font-bold tracking-wider uppercase transition-colors">
+    {cta} →
+  </span>
+</a>

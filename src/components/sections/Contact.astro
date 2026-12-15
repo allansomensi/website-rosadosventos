@@ -1,0 +1,84 @@
+---
+import { getEntry } from "astro:content";
+import ContactCard from "@/components/common/ContactCard.astro";
+import CompassRose from "@/components/ui/CompassRose.astro";
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import Icon from "@/components/ui/Icon.astro";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { CONTRATANTE_LINK } from "@/lib/site";
+
+const contato = (await getEntry("contato", "principal"))!.data;
+---
+
+<section
+  id="contato"
+  aria-labelledby="contact-title"
+  class="bg-ink-900 border-bone/8 relative overflow-hidden border-t py-20 sm:py-28 lg:py-36"
+>
+  <CompassRose class="text-brass/6 pointer-events-none absolute -right-72 -bottom-72 w-[760px]" />
+
+  <div class="container-site relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="reveal lg:col-span-6">
+      <Eyebrow>{contato.titulo}</Eyebrow>
+      <h2
+        id="contact-title"
+        class="font-display text-bone mt-4 text-[clamp(2.75rem,9vw,5.5rem)] leading-[0.88] font-extrabold tracking-tight text-balance uppercase"
+      >
+        {contato.subtitulo}
+      </h2>
+      <p class="text-bone-muted mt-6 max-w-md text-base leading-relaxed sm:text-lg">
+        Para shows, eventos e parcerias, entre em contato pelo WhatsApp ou por e-mail.
+      </p>
+
+      <a
+        href={CONTRATANTE_LINK.href}
+        class="group border-brass/30 hover:border-brass hover:bg-brass/5 mt-10 flex max-w-md items-center justify-between gap-4 rounded-sm border border-dashed p-5 transition-colors"
+      >
+        <span>
+          <span class="text-brass block font-mono text-[10px] tracking-[0.25em] uppercase">
+            É contratante ou produtor?
+          </span>
+          <span class="font-display text-bone mt-1 block text-2xl font-bold uppercase">
+            Acesse o material oficial
+          </span>
+        </span>
+        <Icon
+          name="arrow-right"
+          size={22}
+          class="text-brass shrink-0 transition-transform group-hover:translate-x-1"
+        />
+      </a>
+    </div>
+
+    <div class="reveal flex flex-col gap-3 lg:col-span-6 lg:pt-10">
+      {contato.whatsapp.map((whats) => (
+        <ContactCard
+          icon="brand-whatsapp"
+          label="WhatsApp"
+          value={whats.texto}
+          href={whats.url}
+          tone="whatsapp"
+          external
+        />
+      ))}
+
+      <ContactCard
+        icon="mail"
+        label="Email"
+        value={contato.email}
+        href={`mailto:${contato.email}`}
+        copyValue={contato.email}
+        valueStyle="text"
+      />
+
+      {contato.redes.length > 0 && (
+        <div class="border-bone/10 mt-6 flex flex-col gap-4 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-bone-dim font-mono text-[11px] tracking-[0.25em] uppercase">
+            Siga a Banda
+          </p>
+          <SocialLinks />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

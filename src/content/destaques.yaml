@@ -1,0 +1,21 @@
+# Cards da seção "Destaques" (no máximo 3), na ordem em que aparecem
+titulo: Destaques
+cards:
+  - titulo: Próximos Shows
+    descricao: Fique por dentro das nossas próximas apresentações. Marque na agenda e venha curtir o melhor do Pop Rock com a gente!
+    link: "#agenda"
+    textoLink: Ver Agenda
+    imagem: ../assets/destaques/1.png
+    alt: Próximos shows
+  - titulo: Ouça nossa Playlist
+    descricao: Reviva os maiores clássicos do rock que tocamos. Acesse nossa playlist e curta essa seleção especial.
+    link: https://open.spotify.com/playlist/2lxVVGwdbMgl6KrJsfHldW?si=E5jlMqMsQc6kxcShxH-u7A&pi=6AkGh03CTNqP1
+    textoLink: Ouvir agora
+    imagem: ../assets/destaques/2.png
+    alt: Nossa playlist
+  - titulo: Últimas Notícias
+    descricao: Confira as novidades da banda, eventos passados, bastidores e muito mais. Fique conectado com a Rosa dos Ventos!
+    link: https://instagram.com/bandarosadosventosbg
+    textoLink: Veja mais
+    imagem: ../assets/destaques/3.png
+    alt: Últimas notícias

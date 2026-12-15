@@ -1,0 +1,81 @@
+---
+import { getEntry } from "astro:content";
+import Icon from "@/components/ui/Icon.astro";
+import { buttonStyles } from "@/lib/button";
+import type { Show } from "@/lib/shows";
+import { externalLinkProps } from "@/lib/site";
+import HeroPicture from "./HeroPicture.astro";
+
+interface Props {
+  shows: Show[];
+}
+
+const { shows } = Astro.props;
+const hero = (await getEntry("hero", "principal"))!.data;
+// Todos os próximos shows vão para o HTML; o script da agenda mostra só o
+// primeiro que ainda não passou.
+const candidates = shows.filter((show) => !show.cancelado);
+---
+
+<section
+  aria-label="Banner principal"
+  class="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden md:min-h-svh"
+>
+  <!-- Fundo -->
+  <div class="bg-ink-900 absolute inset-0 -z-20">
+    <HeroPicture desktop={hero.imagem.desktop} mobile={hero.imagem.mobile} alt={hero.imagem.alt} />
+  </div>
+  <div
+    aria-hidden="true"
+    class="from-ink-950 via-ink-950/45 absolute inset-0 -z-10 bg-linear-to-t via-45% to-transparent"
+  ></div>
+  <div
+    aria-hidden="true"
+    class="from-ink-950/60 absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b to-transparent"
+  ></div>
+
+  <!-- Conteúdo -->
+  <div class="container-site pt-32 pb-14 md:pb-20">
+    <div class="max-w-3xl">
+      {hero.subtitulo && (
+        <p class="animate-fade-up text-bone/85 font-mono text-[11px] tracking-[0.3em] uppercase [text-shadow:0_1px_12px_rgb(0_0_0/0.6)] sm:text-xs">
+          {hero.subtitulo}
+        </p>
+      )}
+
+      <h1 class="animate-fade-up font-display text-bone mt-4 text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.92] font-extrabold tracking-tight text-balance uppercase [animation-delay:100ms] [text-shadow:0_2px_24px_rgb(0_0_0/0.45)]">
+        {hero.titulo}
+        {hero.destaque && <span class="text-brass block">{hero.destaque}</span>}
+      </h1>
+
+      <div class="animate-fade-up mt-8 flex flex-col items-start gap-5 [animation-delay:200ms] sm:flex-row sm:items-center sm:gap-8">
+        {hero.botao && (
+          <a href={hero.botao.link} {...externalLinkProps(hero.botao.link)} class={buttonStyles()}>
+            {hero.botao.texto}
+            <Icon
+              name="arrow-right"
+              size={18}
+              stroke={2.25}
+              class="transition-transform duration-300 group-hover/btn:translate-x-1"
+            />
+          </a>
+        )}
+
+        {candidates.map((show, i) => (
+          <a
+            href="#agenda"
+            data-hero-show
+            data-expira={show.expira.toISOString()}
+            hidden={i > 0}
+            class="group text-bone-muted hover:text-bone text-sm transition-colors"
+          >
+            <span class="text-brass mb-1 block font-mono text-[11px] tracking-[0.2em] uppercase sm:mr-2 sm:mb-0 sm:inline">
+              Próximo show
+            </span>
+            {show.dia} {show.mes} · {show.local}, {show.cidadeUf}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

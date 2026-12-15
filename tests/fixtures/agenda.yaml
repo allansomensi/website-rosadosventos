@@ -1,0 +1,76 @@
+# Agenda de teste (usada só pelos testes em tests/agenda.spec.ts).
+# O build de teste simula a data 10/03/2026 12:00 (AGENDA_NOW).
+
+# Já passou na data do build: não pode aparecer
+- data: 2026-03-01
+  hora: "21:00"
+  local: Show Passado
+  cidade: Garibaldi
+  uf: RS
+
+- data: 2026-03-12
+  hora: "20:00"
+  local: Bar do Teste
+  cidade: Caxias do Sul
+  uf: RS
+
+- data: 2026-03-14
+  hora: "21:00"
+  local: Festa Cancelada
+  cidade: Farroupilha
+  uf: RS
+  status: cancelado
+  observacao: Adiado por causa da chuva.
+
+- data: 2026-03-20
+  hora: "22:00"
+  local: Casa Esgotada
+  cidade: Porto Alegre
+  uf: RS
+  ingressos: https://ingressos.example.com/esgotado
+  status: esgotado
+
+- data: 2026-04-05
+  local: Clube Completo
+  cidade: Florianópolis
+  uf: SC
+  endereco: Rua das Flores, 123 - Centro
+  mapa: https://maps.example.com/clube
+  ingressos: https://ingressos.example.com/clube
+  observacao: Classificação 18 anos.
+
+- data: 2026-05-02
+  hora: "21:00"
+  local: Show Maio
+  cidade: Bento Gonçalves
+  uf: RS
+
+- data: 2026-06-06
+  hora: "21:00"
+  local: Show Junho
+  cidade: Bento Gonçalves
+  uf: RS
+
+- data: 2026-07-04
+  hora: "21:00"
+  local: Show Julho
+  cidade: Bento Gonçalves
+  uf: RS
+
+- data: 2026-08-01
+  hora: "21:00"
+  local: Show Agosto
+  cidade: Bento Gonçalves
+  uf: RS
+
+- data: 2026-09-05
+  hora: "21:00"
+  local: Show Setembro
+  cidade: Bento Gonçalves
+  uf: RS
+
+- data: 2026-10-03
+  hora: "21:00"
+  local: Show Outubro
+  cidade: Bento Gonçalves
+  uf: RS

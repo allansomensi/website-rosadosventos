@@ -1,0 +1,122 @@
+---
+import { Picture } from "astro:assets";
+import { getEntry } from "astro:content";
+import logo from "@/assets/logo.png";
+import Icon from "@/components/ui/Icon.astro";
+import SocialLinks from "@/components/ui/SocialLinks.astro";
+import { CONTRATANTE_LINK, NAV_LINKS, SITE_NAME } from "@/lib/site";
+import pkg from "../../../package.json";
+
+const contato = (await getEntry("contato", "principal"))!.data;
+const whatsapp = contato.whatsapp[0];
+const year = new Date().getFullYear();
+const heading = "text-bone-dim mb-5 font-mono text-[11px] tracking-[0.25em] uppercase";
+---
+
+<footer class="bg-ink-950 border-bone/8 relative overflow-hidden border-t">
+  <div class="container-site pt-16 pb-8 sm:pt-24">
+    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+      <!-- Marca -->
+      <div class="sm:col-span-2 lg:col-span-5">
+        <a
+          href="/"
+          class="inline-flex items-center gap-4 transition-opacity hover:opacity-80"
+          aria-label={`${SITE_NAME}, página inicial`}
+        >
+          <Picture
+            src={logo}
+            alt=""
+            width={64}
+            densities={[1, 2]}
+            formats={["avif"]}
+            fallbackFormat="webp"
+            loading="lazy"
+            class="h-16 w-16 object-contain"
+          />
+          <span class="font-display text-bone text-3xl leading-[0.9] font-extrabold tracking-wide uppercase">
+            Rosa dos
+            <br />
+            Ventos
+          </span>
+        </a>
+        <p class="text-bone-muted mt-6 max-w-sm text-base leading-relaxed">
+          Banda de pop rock para shows e eventos.
+        </p>
+        <SocialLinks class="mt-6" />
+      </div>
+
+      <!-- Navegação -->
+      <nav aria-label="Rodapé" class="lg:col-span-3 lg:col-start-6">
+        <p class={heading}>Navegação</p>
+        <ul class="flex flex-col gap-3">
+          {[...NAV_LINKS, CONTRATANTE_LINK].map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="font-display text-bone/80 hover:text-brass text-xl font-bold tracking-wide uppercase transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Contato -->
+      <div class="lg:col-span-4 lg:col-start-9">
+        <p class={heading}>Contato</p>
+        <ul class="flex flex-col gap-4">
+          {whatsapp && (
+            <li>
+              <a
+                href={whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group text-bone/80 hover:text-bone flex items-center gap-3 transition-colors"
+              >
+                <Icon name="brand-whatsapp" size={20} stroke={1.75} class="text-brass shrink-0" />
+                <span class="decoration-brass underline-offset-4 group-hover:underline">
+                  {whatsapp.texto}
+                </span>
+              </a>
+            </li>
+          )}
+          <li>
+            <a
+              href={`mailto:${contato.email}`}
+              class="group text-bone/80 hover:text-bone flex items-center gap-3 transition-colors"
+            >
+              <Icon name="mail" size={20} stroke={1.75} class="text-brass shrink-0" />
+              <span class="decoration-brass break-all underline-offset-4 group-hover:underline">
+                {contato.email}
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Assinatura gigante -->
+    <p
+      aria-hidden="true"
+      class="font-display text-outline text-bone/20 mt-16 text-center text-[min(13.2vw,10.5rem)] leading-[0.8] font-black tracking-tight whitespace-nowrap uppercase select-none sm:mt-24"
+    >
+      Rosa dos Ventos
+    </p>
+
+    <div class="border-bone/8 text-bone-dim mt-8 flex flex-col-reverse items-center justify-between gap-4 border-t pt-6 text-xs sm:flex-row">
+      <p>
+        &copy; {year} Banda {SITE_NAME}. Todos os direitos reservados.
+        <span class="ml-3 font-mono">v{pkg.version}</span>
+      </p>
+      <!-- "#top" sobe ao início da página (comportamento padrão do HTML) -->
+      <a
+        href="#top"
+        class="group hover:text-brass flex items-center gap-2 font-mono tracking-[0.2em] uppercase transition-colors"
+      >
+        Voltar ao topo
+        <Icon name="arrow-up" size={14} class="transition-transform group-hover:-translate-y-0.5" />
+      </a>
+    </div>
+  </div>
+</footer>
