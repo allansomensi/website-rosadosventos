@@ -239,25 +239,52 @@ website-rosadosventos → Settings → Build**):
 | Root directory        | `/`                                  |
 
 O nome do Worker no painel precisa ser igual ao `name` do
-[`wrangler.jsonc`](wrangler.jsonc) (`website-rosadosventos`). O passo a passo
-completo da migração está em [`docs/deploy.md`](docs/deploy.md).
+[`wrangler.jsonc`](wrangler.jsonc) (`website-rosadosventos`). Não há
+variáveis de ambiente nem segredos para cadastrar.
 
 ---
 
 ## Domínio e DNS
 
-- O DNS de `bandarosadosventos.com.br` fica na Cloudflare (nameservers
-  apontados no Registro.br).
-- O domínio raiz é um **Custom Domain** do Worker (declarado em
-  `wrangler.jsonc`): a Cloudflare cria o registro e o certificado sozinha.
-- `www` tem um registro `AAAA 100::` com proxy e uma **Redirect Rule** que
-  manda tudo para o domínio raiz (301, mantendo o caminho e a query string).
-- **E-mail (Proton Mail):** os registros de e-mail (MX, SPF, DKIM, DMARC)
-  ficam sempre **DNS only** (nuvem cinza), nunca com proxy. O modelo da zona
-  está em [`docs/dns-zona.txt`](docs/dns-zona.txt).
-- Ative **SSL/TLS → Edge Certificates → Always Use HTTPS**.
+O DNS de `bandarosadosventos.com.br` fica na Cloudflare (nameservers
+apontados no Registro.br).
+
+| Nome     | Tipo  | Valor                                    | Proxy       |
+| -------- | ----- | ---------------------------------------- | ----------- |
+| `@`      | —     | Custom Domain do Worker (automático)     | sim         |
+| `www`    | AAAA  | `100::`                                  | sim         |
+| `@`      | MX 10 | `mail.protonmail.ch`                     | não (cinza) |
+| `@`      | MX 20 | `mailsec.protonmail.ch`                  | não (cinza) |
+| `@`      | TXT   | `v=spf1 include:_spf.protonmail.ch ~all` | —           |
+| `_dmarc` | TXT   | `v=DMARC1; p=quarantine`                 | —           |
+
+- **Domínio raiz:** é um _Custom Domain_ do Worker, declarado em
+  `wrangler.jsonc`. A Cloudflare cria o registro e o certificado sozinha.
+- **`www`:** existe só para redirecionar. Uma **Redirect Rule** ("Redirect
+  from WWW to root") manda tudo para o domínio raiz com 301, mantendo o
+  caminho e a query string.
+- **HTTPS:** **SSL/TLS → Edge Certificates → Always Use HTTPS** ligado.
+- **Analytics:** Cloudflare Web Analytics com configuração automática (o
+  script é injetado pela Cloudflare; as métricas vão para `/cdn-cgi/rum`).
 - **Não ative o Bot Fight Mode:** ele injeta um script que a CSP do site
   bloqueia (e não traz benefício para um site estático).
+
+### E-mail (Proton Mail)
+
+Registros de e-mail ficam sempre **DNS only** (nuvem cinza), nunca com proxy.
+Para concluir a configuração do Proton:
+
+1. No Proton: **Settings → Domain names → Add domain** →
+   `bandarosadosventos.com.br`.
+2. Na Cloudflare (**DNS → Records**), crie o que o Proton pedir e ainda não
+   existir:
+   - `TXT` em `@` com `protonmail-verification=…`
+   - 3 `CNAME` de DKIM: `protonmail._domainkey`, `protonmail2._domainkey` e
+     `protonmail3._domainkey`, apontando para os endereços `….domains.proton.ch`
+     que o Proton mostrar (**DNS only**).
+3. No Proton, clique em **Verify** / **Check DNS** até tudo ficar verde.
+
+MX, SPF e DMARC já estão criados.
 
 ---
 

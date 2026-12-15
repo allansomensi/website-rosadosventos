@@ -1,9 +1,0 @@
-{
-  "material-icon-theme.folders.associations": {
-    "(main)": "core",
-    "sanity": "api",
-    "schemaTypes": "class",
-    "sections": "content",
-    "loja": "store"
-  }
-}
