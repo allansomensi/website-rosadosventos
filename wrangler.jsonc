@@ -13,9 +13,11 @@
     "not_found_handling": "404-page",
   },
 
-  "routes": [{ "pattern": "bandarosadosventos.com.br", "custom_domain": true }],
+  // Domínio: entra quando a zona bandarosadosventos.com.br estiver ativa na
+  // Cloudflare (antes disso o deploy falharia). Veja docs/deploy.md, passo 4.
+  // "routes": [{ "pattern": "bandarosadosventos.com.br", "custom_domain": true }],
 
-  // Mantém a URL *.workers.dev (ligada por padrão só quando não há "routes")
+  // URL *.workers.dev (ligada por padrão só quando não há "routes")
   // e as URLs de preview das versões enviadas pelo Workers Builds
   "workers_dev": true,
   "preview_urls": true,

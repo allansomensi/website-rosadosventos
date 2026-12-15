@@ -6,63 +6,38 @@ sem derrubar o site atual durante a troca. Siga na ordem.
 > Até o passo 4 nada muda para quem visita o site: o domínio continua
 > apontando para a Vercel.
 
-## 1. Criar o Worker (primeiro deploy pelo computador)
+## 1. Criar o Worker pelo painel (Workers Builds)
 
-Na sua máquina, com o repositório na branch da migração:
+Tudo pelo painel da Cloudflare, sem instalar nada no computador. O código
+já está na `main`.
 
-```bash
-corepack enable
-```
-
-```bash
-pnpm install
-```
-
-```bash
-pnpm exec wrangler login
-```
-
-```bash
-pnpm run build
-```
-
-```bash
-pnpm exec wrangler deploy
-```
-
-- Se for o primeiro Worker da conta, a Cloudflare pede para escolher um
-  subdomínio `*.workers.dev`: escolha qualquer um.
-- **Erro no final sobre o domínio `bandarosadosventos.com.br` é esperado**
-  nesta etapa (a zona ainda não está na Cloudflare). O Worker e a URL
-  `workers.dev` são publicados antes disso. Confira em **Workers & Pages →
-  website-rosadosventos**.
-
-### Conectar o repositório (Workers Builds)
-
-Em **Workers & Pages → website-rosadosventos → Settings → Build → Connect**:
-
-1. Escolha GitHub e o repositório `allansomensi/website-rosadosventos`.
-2. Branch de produção: `main`.
+1. **Workers & Pages → Create → Workers → Import a repository**.
+2. Conecte o GitHub (se pedir) e escolha `allansomensi/website-rosadosventos`.
 3. Preencha:
 
 | Campo                         | Valor                                |
 | ----------------------------- | ------------------------------------ |
+| Project name                  | `website-rosadosventos`              |
 | Build command                 | `pnpm run build`                     |
 | Deploy command                | `pnpm exec wrangler deploy`          |
 | Non-production branch deploys | ligado                               |
 | Non-production deploy command | `pnpm exec wrangler versions upload` |
-| Root directory                | `/`                                  |
+| Root directory (path)         | `/`                                  |
 
-O nome do Worker precisa ser igual ao `name` do `wrangler.jsonc`
-(`website-rosadosventos`), senão o build falha.
+4. **Create and deploy.** O primeiro build leva uns 2 minutos.
 
-Não há variáveis de ambiente nem segredos para cadastrar. A versão do Node
-vem do arquivo `.node-version`; se o build reclamar da versão, adicione a
-variável de build `NODE_VERSION` = `26`.
-
-> Enquanto a zona não estiver ativa (passo 4), os deploys da `main` vão
-> terminar com erro **só** no passo do domínio. É normal e some sozinho
-> depois.
+- O nome precisa ser igual ao `name` do `wrangler.jsonc`
+  (`website-rosadosventos`), senão o build falha.
+- Se for o primeiro Worker da conta, a Cloudflare pede para escolher um
+  subdomínio `*.workers.dev`: escolha qualquer um.
+- Não há variáveis de ambiente nem segredos para cadastrar. A versão do Node
+  vem do arquivo `.node-version`. Se o build reclamar da versão, adicione a
+  variável de build `NODE_VERSION` = `26` (**Settings → Build → Variables**)
+  e refaça o deploy.
+- O domínio ainda **não** está no `wrangler.jsonc` (a linha `routes` está
+  comentada). Ele entra no passo 4, quando a zona já estiver na Cloudflare;
+  antes disso o deploy falharia.
+- A partir daqui, todo push na `main` publica o site sozinho.
 
 ## 2. Validar no `workers.dev`
 
@@ -100,10 +75,10 @@ Abra `https://website-rosadosventos.<seu-subdominio>.workers.dev` e confira:
    Se o DNSSEC estiver ativo no Registro.br, desative antes.
 3. Espere a Cloudflare marcar a zona como **Active** (minutos a algumas horas;
    chega e-mail).
-4. Em **Workers & Pages → website-rosadosventos → Deployments**, refaça o
-   último deploy (ou faça um push). Agora o passo do domínio funciona e o
-   Custom Domain `bandarosadosventos.com.br` aparece em **Settings → Domains
-   & Routes**.
+4. No `wrangler.jsonc`, tire o `//` da linha `"routes"` e faça commit na
+   `main` (dá para editar pelo GitHub, ou me pedir). O deploy automático
+   liga o Custom Domain `bandarosadosventos.com.br`, que aparece em
+   **Workers & Pages → website-rosadosventos → Settings → Domains & Routes**.
 5. Abra <https://bandarosadosventos.com.br> e confira que é o site novo.
 6. **Só então** remova o domínio na Vercel (**Project → Settings → Domains →
    Remove**, para o raiz e o `www`).
