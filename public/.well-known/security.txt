@@ -1,6 +1,6 @@
 # Política de divulgação de vulnerabilidades (RFC 9116)
 # ATENÇÃO: renove a data de "Expires" todo ano (no máximo 1 ano à frente).
-Contact: mailto:contato@bandarosadosventos.com.br
+Contact: mailto:bandarosadosventos97@gmail.com
 Expires: 2027-12-14T23:59:59.000Z
 Preferred-Languages: pt, en
 Canonical: https://bandarosadosventos.com.br/.well-known/security.txt

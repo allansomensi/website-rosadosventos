@@ -249,14 +249,13 @@ variáveis de ambiente nem segredos para cadastrar.
 O DNS de `bandarosadosventos.com.br` fica na Cloudflare (nameservers
 apontados no Registro.br).
 
-| Nome     | Tipo  | Valor                                    | Proxy       |
-| -------- | ----- | ---------------------------------------- | ----------- |
-| `@`      | —     | Custom Domain do Worker (automático)     | sim         |
-| `www`    | AAAA  | `100::`                                  | sim         |
-| `@`      | MX 10 | `mail.protonmail.ch`                     | não (cinza) |
-| `@`      | MX 20 | `mailsec.protonmail.ch`                  | não (cinza) |
-| `@`      | TXT   | `v=spf1 include:_spf.protonmail.ch ~all` | —           |
-| `_dmarc` | TXT   | `v=DMARC1; p=quarantine`                 | —           |
+| Nome     | Tipo | Valor                                | Proxy       |
+| -------- | ---- | ------------------------------------ | ----------- |
+| `@`      | —    | Custom Domain do Worker (automático) | sim         |
+| `www`    | AAAA | `100::`                              | sim         |
+| `@`      | MX 0 | `.`                                  | não (cinza) |
+| `@`      | TXT  | `v=spf1 -all`                        | —           |
+| `_dmarc` | TXT  | `v=DMARC1; p=reject`                 | —           |
 
 - **Domínio raiz:** é um _Custom Domain_ do Worker, declarado em
   `wrangler.jsonc`. A Cloudflare cria o registro e o certificado sozinha.
@@ -269,22 +268,15 @@ apontados no Registro.br).
 - **Não ative o Bot Fight Mode:** ele injeta um script que a CSP do site
   bloqueia (e não traz benefício para um site estático).
 
-### E-mail (Proton Mail)
+### E-mail
 
-Registros de e-mail ficam sempre **DNS only** (nuvem cinza), nunca com proxy.
-Para concluir a configuração do Proton:
+O domínio **não tem e-mail**: o contato da banda é um endereço do Gmail,
+configurado em [`src/content/contato.yaml`](src/content/contato.yaml).
 
-1. No Proton: **Settings → Domain names → Add domain** →
-   `bandarosadosventos.com.br`.
-2. Na Cloudflare (**DNS → Records**), crie o que o Proton pedir e ainda não
-   existir:
-   - `TXT` em `@` com `protonmail-verification=…`
-   - 3 `CNAME` de DKIM: `protonmail._domainkey`, `protonmail2._domainkey` e
-     `protonmail3._domainkey`, apontando para os endereços `….domains.proton.ch`
-     que o Proton mostrar (**DNS only**).
-3. No Proton, clique em **Verify** / **Check DNS** até tudo ficar verde.
-
-MX, SPF e DMARC já estão criados.
+Os três registros de e-mail da tabela acima servem só para proteger o domínio
+contra falsificação: dizem que `@bandarosadosventos.com.br` não recebe
+(`MX 0 .`, o "null MX") nem envia e-mail (`SPF -all`), e que mensagens
+falsas usando o domínio devem ser rejeitadas (`DMARC p=reject`).
 
 ---
 

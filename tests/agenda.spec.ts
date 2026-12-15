@@ -162,7 +162,7 @@ test.describe("na data do build", () => {
     const band = scripts.map((s) => JSON.parse(s)).find((d) => d["@type"] === "MusicGroup");
     expect(band).toMatchObject({
       name: "Rosa dos Ventos",
-      email: "contato@bandarosadosventos.com.br",
+      email: "bandarosadosventos97@gmail.com",
     });
     expect(band.sameAs).toEqual([
       expect.stringContaining("instagram.com"),

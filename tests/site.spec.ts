@@ -136,11 +136,11 @@ test("botão de copiar o email", async ({ page, context, browserName }) => {
   const errors = await watchErrors(page);
   await page.goto("/#contato");
 
-  const button = page.locator('[data-copy="contato@bandarosadosventos.com.br"]');
+  const button = page.locator('[data-copy="bandarosadosventos97@gmail.com"]');
   await button.click();
   await expect(button).toHaveAttribute("data-copied", "");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "contato@bandarosadosventos.com.br",
+    "bandarosadosventos97@gmail.com",
   );
   expect(errors).toEqual([]);
 });
